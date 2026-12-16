@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b8f4ff"/>
+      <stop offset=".35" stop-color="#4fc6e8"/>
+      <stop offset=".75" stop-color="#0f7fa8"/>
+      <stop offset="1" stop-color="#064a68"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".5" cy="0" r="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".85"/>
+      <stop offset=".55" stop-color="#d8fbff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bub" cx=".33" cy=".28" r=".72">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset=".4" stop-color="#e9ffff" stop-opacity=".3"/>
+      <stop offset=".8" stop-color="#c4f6ff" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#b3f1ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#water)"/>
+  <ellipse cx="960" cy="-120" rx="900" ry="520" fill="url(#light)"/>
+
+  <g fill="url(#ray)">
+    <path d="M520 -40 L 660 -40 L 880 1080 L 700 1080 Z" opacity=".45"/>
+    <path d="M860 -40 L 940 -40 L 1100 1080 L 990 1080 Z" opacity=".3"/>
+    <path d="M1180 -40 L 1330 -40 L 1420 1080 L 1300 1080 Z" opacity=".35"/>
+  </g>
+
+  <path d="M-60 880 C 300 780, 560 940, 900 850 C 1260 755, 1580 900, 1980 800 L 1980 1080 L -60 1080 Z" fill="#0a5f83" opacity=".45"/>
+  <path d="M-60 960 C 340 880, 620 1010, 980 930 C 1320 855, 1640 980, 1980 900 L 1980 1080 L -60 1080 Z" fill="#06455f" opacity=".5"/>
+
+  <g fill="url(#bub)" stroke="#ffffff" stroke-opacity=".45">
+    <circle cx="330" cy="780" r="110"/>
+    <circle cx="520" cy="600" r="58"/>
+    <circle cx="1220" cy="700" r="140"/>
+    <circle cx="1080" cy="880" r="54"/>
+    <circle cx="1600" cy="560" r="88"/>
+    <circle cx="1760" cy="820" r="40"/>
+    <circle cx="760" cy="420" r="34"/>
+    <circle cx="1460" cy="360" r="26"/>
+  </g>
+
+  <g fill="#ffffff" opacity=".9">
+    <circle cx="292" cy="740" r="13"/>
+    <circle cx="1178" cy="648" r="15"/>
+    <circle cx="1568" cy="528" r="10"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width="2.5">
+    <circle cx="330" cy="780" r="110"/>
+    <circle cx="1220" cy="700" r="140"/>
+  </g>
+</svg>

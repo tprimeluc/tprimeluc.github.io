@@ -20,16 +20,112 @@ nav a{color:#9fb0c9;text-decoration:none;margin-left:20px;font-size:14px}nav a:h
 details{border-bottom:1px solid #24324b;padding:9px 0}summary{cursor:pointer;font-weight:600}
 .tile{background:#0d1421;border:1px solid #24324b;border-radius:10px;padding:11px;font-size:12px}
 .foot{text-align:center;color:#66748b;padding:36px 20px;border-top:1px solid #1e2a40}
+</style><style>
+/* ---------- Aero / Frutiger Aero skin ---------- */
+body{
+  background:
+    radial-gradient(1100px 620px at 82% -6%, rgba(90,200,245,.18), transparent 62%),
+    radial-gradient(900px 560px at 6% 104%, rgba(30,150,120,.16), transparent 68%),
+    radial-gradient(1200px 900px at 50% 40%, #0a1424, #06070d 72%);
+  background-attachment:fixed;
+}
+header{
+  background:linear-gradient(180deg,rgba(14,30,50,.93),rgba(6,12,22,.9));
+  border-bottom:1px solid rgba(90,170,230,.28);
+  box-shadow:0 1px 0 rgba(255,255,255,.07),0 12px 34px rgba(0,10,25,.5);
+  backdrop-filter:blur(12px) saturate(150%);
+}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+nav a{transition:color .15s ease}
+nav a:hover{color:#9fe3ff}
+.aero-launch{
+  display:inline-flex;align-items:center;gap:8px;margin-left:20px;padding:9px 17px;
+  border-radius:999px;font-size:13px;font-weight:700;color:#032230;text-decoration:none;white-space:nowrap;
+  background:linear-gradient(180deg,#f2feff,#a8e8ff 44%,#57c2ef 52%,#bdf0ff);
+  border:1px solid rgba(200,245,255,.9);
+  box-shadow:0 2px 10px rgba(0,90,140,.45),inset 0 1px 0 #fff,inset 0 -6px 12px rgba(0,90,140,.18);
+  position:relative;overflow:hidden;
+}
+.aero-launch::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%);
+  transform:translateX(-120%);animation:navSheen 6s ease-in-out infinite;
+}
+@keyframes navSheen{0%,66%{transform:translateX(-120%)}92%,100%{transform:translateX(130%)}}
+.aero-launch:hover{filter:brightness(1.05);color:#001a26}
+.aero-launch svg{width:16px;height:16px}
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% -10%,rgba(120,220,255,.28),transparent 70%),
+    radial-gradient(ellipse 40% 40% at 12% 90%,rgba(60,200,150,.14),transparent 70%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(circle 120px at 14% 68%,rgba(255,255,255,.1),transparent 70%),
+    radial-gradient(circle 62px at 82% 24%,rgba(255,255,255,.12),transparent 70%),
+    radial-gradient(circle 170px at 90% 76%,rgba(120,220,255,.1),transparent 70%);
+  animation:aeroDrift 20s ease-in-out infinite alternate;
+}
+@keyframes aeroDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-16px,12px,0)}}
+.hero>*{position:relative;z-index:1}
+.hero h2{
+  background:linear-gradient(180deg,#ffffff,#bfeaff 62%,#7fd3ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 14px 40px rgba(60,170,235,.25);
+}
+.card{
+  background:linear-gradient(180deg,#132135,#0d1523);border-color:#27405f;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 24px rgba(0,10,22,.35);
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.card:hover{transform:translateY(-2px);border-color:#3b78a8;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 32px rgba(0,25,50,.5)}
+.btn{
+  background:linear-gradient(180deg,#eafcff,#9fe6ff 46%,#4fbdf2 54%,#b6edff);
+  color:#03222f;border:1px solid rgba(180,235,255,.85);
+  box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(20,130,200,.3);font-weight:700;
+}
+.btn:hover{filter:brightness(1.05)}
+.btn.ghost{
+  background:linear-gradient(180deg,rgba(28,48,74,.9),rgba(14,25,42,.9));
+  color:#dbeaf8;border-color:#33527a;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.badge{
+  background:linear-gradient(180deg,rgba(30,80,60,.7),rgba(10,40,30,.7));
+  border-color:rgba(60,200,140,.45);color:#6ef0b0;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+}
+.tile{background:linear-gradient(180deg,#122033,#0c1522);border-color:#26405e}
+@media (prefers-reduced-motion:reduce){.aero-launch::after,.hero::before{animation:none}}
+@media (max-width:760px){
+  body{overflow-x:hidden}
+  header{padding:10px 12px;gap:8px}
+  .brand{gap:9px}
+  .brand img{width:38px;height:38px;border-radius:10px}
+  .brand h1{font-size:16px;line-height:1.2}
+  .brand .tag{display:none}
+  .badge{display:none}
+  nav a:not(.aero-launch){display:none}
+  .aero-launch{margin-left:0;padding:8px 12px;font-size:12px}
+  .hero{padding:44px 18px}
+  .hero img{width:84px;height:84px;border-radius:20px}
+  .hero h2{font-size:30px;letter-spacing:-.5px;margin-top:16px}
+  .hero p{font-size:14.5px}
+  .btn{padding:11px 18px;margin:4px}
+  .section{padding:28px 14px}
+  .grid{grid-template-columns:1fr}
+}
 </style></head><body>
 <header><div class="brand"><img src="logo.png" alt="MursikT7"><div><h1>MursikT7 Corporation</h1><div class="tag">Официальный сайт · экосистема проектов</div></div></div>
-<nav><a href="#projects">Проекты</a><a href="#docs">Документация</a><a href="#catalog">Каталог</a></nav>
+<nav><a href="#projects">Проекты</a><a href="#docs">Документация</a><a href="#catalog">Каталог</a><a class="aero-launch" href="windows/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 6.3 11 5.1v6H3.4zM12 4.9 20.6 3.5v7.6H12zM3.4 12.2H11v6L3.4 17zM12 12.2h8.6v7.4L12 18.2z" fill="currentColor"/></svg>Запустить Windows</a></nav>
 <div class="badge">● Все системы активны</div></header>
 <div class="hero"><img src="logo.png" alt="MursikT7">
 <div class="sub">Official Corporation</div><h2>MursikT7 Corporation</h2>
 <p>Единая экосистема: музыка, генерация проектов, погода, файлообменник, телефонная станция и собственная нейросеть. Всё под контролем корпорации.</p>
 <a class="btn" href="https://tprimeluc.github.io/murzila-site/player">Музыка</a>
 <a class="btn ghost" href="https://tprimeluc.github.io/murzila-site/gen/">Генератор</a>
-<a class="btn ghost" href="https://tprimeluc.github.io/murzila-fs/">Файлы</a></div>
+<a class="btn ghost" href="https://tprimeluc.github.io/murzila-fs/">Файлы</a>
+<a class="btn ghost" href="windows/">Windows 7</a></div>
 <div class="section" id="projects"><h3>Наши проекты</h3><div class="grid">
 <div class="card"><b>Murzila Music</b><p>Плеер и библиотека треков.</p></div>
 <div class="card"><b>MursikT7 Gen</b><p>Генерация имён и проектов.</p></div>

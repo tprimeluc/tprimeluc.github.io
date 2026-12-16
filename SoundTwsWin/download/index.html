@@ -683,6 +683,7 @@ a:hover{color:#08406f}
       <div class="sidegroup">
         <h3 data-i18n="navComputer">Компьютер</h3>
         <a class="sideitem" href="https://tprimeluc.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-drive"/></svg><span data-i18n="navSite">Главный сайт</span></a>
+        <a class="sideitem" href="../../windows/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-monitor"/></svg><span data-i18n="navSim">Симулятор Windows 7</span></a>
         <a class="sideitem" href="https://tprimeluc.github.io/murzila-site/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-net"/></svg><span data-i18n="navCorp">Корпорация</span></a>
       </div>
       <div class="side-note" data-i18n="sideNote">Страница оформлена как окно Windows 7: заголовок Aero, проводник, панель задач. Приложение внутри — с интерфейсом Windows 95.</div>
@@ -856,6 +857,9 @@ a:hover{color:#08406f}
   <button class="tb-item" id="taskMusic" title="Murzila Music">
     <svg viewBox="0 0 24 24"><use href="#i-music"/></svg>
   </button>
+  <button class="tb-item" id="taskSim" title="Симулятор Windows 7" aria-label="Симулятор Windows 7">
+    <svg viewBox="0 0 24 24"><use href="#i-monitor"/></svg>
+  </button>
   <span class="tb-spacer"></span>
   <div class="tray">
     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-speaker"/></svg>
@@ -876,6 +880,7 @@ a:hover{color:#08406f}
     <a class="sm-item" href="https://tprimeluc.github.io/murzila-site/accounts/"><svg viewBox="0 0 24 24"><use href="#i-user"/></svg><span data-i18n="navAccounts">Аккаунты</span></a>
     <a class="sm-item" href="https://tprimeluc.github.io/murzila-site/"><svg viewBox="0 0 24 24"><use href="#i-net"/></svg><span data-i18n="navCorp">Корпорация</span></a>
     <div class="sm-sep"></div>
+    <a class="sm-item" href="../../windows/"><svg viewBox="0 0 24 24"><use href="#i-monitor"/></svg><span data-i18n="navSim">Симулятор Windows 7</span></a>
     <a class="sm-item" href="SoundTwsWin.exe" download="SoundTwsWin.exe"><svg viewBox="0 0 24 24"><use href="#i-download"/></svg><span data-i18n="smDownload">Скачать SoundTwsWin</span></a>
     <a class="sm-item" data-scroll="install" href="#install"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span data-i18n="navInstall">Установка</span></a>
     <a class="sm-item" data-scroll="faq" href="#faq"><svg viewBox="0 0 24 24"><use href="#i-help"/></svg><span data-i18n="navFaq">Вопросы</span></a>
@@ -925,6 +930,60 @@ a:hover{color:#08406f}
   color:#4a6d88;cursor:pointer;padding:2px 6px;font:inherit;
 }
 .btn-mini:hover{border-color:#3c7fb1;background:linear-gradient(#f4fbff,#ddeefc)}
+
+/* ---------- Frutiger Aero layer ---------- */
+body{
+  background:
+    radial-gradient(900px 540px at 78% 0%, rgba(255,255,255,.5), transparent 66%),
+    radial-gradient(1200px 720px at 4% 104%, rgba(2,32,58,.42), transparent 70%),
+    url("../../windows/wall-aero.svg") center / cover no-repeat fixed,
+    linear-gradient(160deg,#bfe9fb,#2f86bb 60%,#0b3a5c);
+}
+body::before{
+  background-image:
+    radial-gradient(circle at 24% 64%, rgba(255,255,255,.5) 0 5px, transparent 6px),
+    radial-gradient(circle at 70% 24%, rgba(255,255,255,.35) 0 3.5px, transparent 5px);
+  background-size:540px 540px, 360px 360px;
+  opacity:.45;
+}
+body::after{
+  content:"";position:fixed;inset:-4%;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(circle 130px at 12% 70%, rgba(255,255,255,.32), rgba(210,245,255,.1) 46%, transparent 70%),
+    radial-gradient(circle 70px at 84% 16%, rgba(255,255,255,.3), transparent 68%),
+    radial-gradient(circle 190px at 89% 78%, rgba(255,255,255,.18), transparent 70%),
+    radial-gradient(circle 44px at 42% 10%, rgba(255,255,255,.26), transparent 70%);
+  animation:aeroFloat 18s ease-in-out infinite alternate;
+}
+@keyframes aeroFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-20px,16px,0) scale(1.025)}}
+.window{
+  box-shadow:0 30px 80px rgba(0,24,44,.46),0 4px 16px rgba(0,24,44,.28),inset 0 0 0 1px rgba(255,255,255,.6);
+}
+.hero{position:relative;overflow:hidden;border-radius:6px}
+.hero::after{
+  content:"";position:absolute;inset:-30% -6% auto -6%;height:150%;pointer-events:none;
+  background:linear-gradient(112deg,transparent 24%,rgba(255,255,255,.65) 40%,rgba(255,255,255,0) 54%);
+  transform:rotate(-6deg);
+}
+.card{
+  background:linear-gradient(180deg,#fff,#f5fbff);
+  border-color:#d5e5f2;
+  box-shadow:0 10px 26px rgba(18,70,110,.07),inset 0 1px 0 #fff;
+}
+.cta{position:relative;overflow:hidden;border-color:#2f7fbf}
+.cta::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(102deg,transparent 44%,rgba(255,255,255,.9) 50%,transparent 56%);
+  transform:translateX(-130%);
+  animation:aeroSheen 5.6s ease-in-out infinite;
+}
+@keyframes aeroSheen{0%,64%{transform:translateX(-130%)}90%,100%{transform:translateX(130%)}}
+.taskbar{
+  box-shadow:0 -1px 0 rgba(255,255,255,.16),0 -10px 26px rgba(0,20,40,.32),inset 0 1px 0 rgba(255,255,255,.32);
+}
+@media (prefers-reduced-motion:reduce){
+  body::after,.cta::after{animation:none}
+}
 </style>
 
 <script>
@@ -952,6 +1011,7 @@ a:hover{color:#08406f}
       navFaq: "Questions",
       navComputer: "Computer",
       navSite: "Main site",
+      navSim: "Windows 7 simulator",
       navCorp: "Corporation",
       sideNote: "This page is styled as a Windows 7 window: Aero title bar, Explorer, taskbar. The app itself uses a Windows 95 interface.",
       heroSub: "One audio source to several devices at once. Live capture of system sound or microphone, with its own volume and delay for every output.",
@@ -1146,6 +1206,9 @@ a:hover{color:#08406f}
   });
   document.getElementById("taskMusic").addEventListener("click", function(){
     window.open("https://tprimeluc.github.io/murzila-site/player/", "_blank", "noopener");
+  });
+  document.getElementById("taskSim").addEventListener("click", function(){
+    window.open("../../windows/", "_blank", "noopener");
   });
 
   /* ---------- start menu ---------- */

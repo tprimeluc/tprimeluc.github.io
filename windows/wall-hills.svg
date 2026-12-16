@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dff7ff"/>
+      <stop offset=".45" stop-color="#8fd6f7"/>
+      <stop offset="1" stop-color="#3f9bd6"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset=".3" stop-color="#fff9d6" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fff3b0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fdd6b"/>
+      <stop offset=".55" stop-color="#5fb63c"/>
+      <stop offset="1" stop-color="#2f7d24"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b6ea7a"/>
+      <stop offset=".5" stop-color="#6fc244"/>
+      <stop offset="1" stop-color="#35852a"/>
+    </linearGradient>
+    <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fd35c"/>
+      <stop offset=".6" stop-color="#4d9e33"/>
+      <stop offset="1" stop-color="#1f5f1c"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#e8f8ff" stop-opacity=".35"/>
+    </linearGradient>
+    <radialGradient id="bub" cx=".35" cy=".3" r=".7">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+      <stop offset=".5" stop-color="#f0ffff" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#d6f7ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <ellipse cx="1520" cy="150" rx="520" ry="360" fill="url(#sun)"/>
+
+  <g fill="url(#cloud)">
+    <ellipse cx="360" cy="250" rx="170" ry="58"/>
+    <ellipse cx="470" cy="225" rx="120" ry="52"/>
+    <ellipse cx="270" cy="235" rx="100" ry="42"/>
+    <ellipse cx="1230" cy="300" rx="190" ry="52"/>
+    <ellipse cx="1360" cy="282" rx="120" ry="44"/>
+    <ellipse cx="1120" cy="290" rx="90" ry="36"/>
+  </g>
+
+  <path d="M0 720 C 320 620, 620 700, 940 650 C 1280 600, 1560 680, 1920 620 L 1920 1080 L 0 1080 Z" fill="url(#hillFar)"/>
+  <path d="M0 820 C 260 700, 560 800, 900 730 C 1260 655, 1600 780, 1920 710 L 1920 1080 L 0 1080 Z" fill="url(#hillMid)"/>
+  <path d="M0 950 C 320 830, 640 940, 980 860 C 1320 780, 1640 900, 1920 840 L 1920 1080 L 0 1080 Z" fill="url(#hillNear)"/>
+
+  <path d="M0 760 C 320 662, 620 738, 940 690" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="7"/>
+  <path d="M0 862 C 270 748, 570 842, 910 776" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="6"/>
+
+  <g fill="url(#bub)" stroke="#ffffff" stroke-opacity=".4">
+    <circle cx="250" cy="560" r="84"/>
+    <circle cx="1470" cy="520" r="110"/>
+    <circle cx="1660" cy="640" r="46"/>
+    <circle cx="640" cy="640" r="38"/>
+    <circle cx="1010" cy="520" r="26"/>
+  </g>
+  <g fill="#ffffff" opacity=".85">
+    <circle cx="218" cy="528" r="10"/>
+    <circle cx="1434" cy="478" r="13"/>
+  </g>
+</svg>
