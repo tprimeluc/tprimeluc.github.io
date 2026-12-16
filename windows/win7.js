@@ -193,6 +193,15 @@
       else if (state.active === win) minimizeWin(win);
       else focusWin(win);
     });
+    task.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      menuAt(e.clientX - 40, e.clientY - 92, [
+        { label: "Восстановить", icon: "restore", action: function () { restoreWin(win); } },
+        { label: "Свернуть", icon: "min", action: function () { minimizeWin(win); } },
+        { sep: true },
+        { label: "Закрыть", icon: "close", action: function () { closeWin(win); } }
+      ]);
+    });
     tasksEl.appendChild(task);
     win.task = task;
 
@@ -679,6 +688,50 @@
     this.title = "Раскладка: " + this.textContent;
   });
 
+  function calendarHtml(d) {
+    var y = d.getFullYear(), m = d.getMonth();
+    var start = (new Date(y, m, 1).getDay() + 6) % 7;
+    var days = new Date(y, m + 1, 0).getDate();
+    var cells = [];
+    for (var i = 0; i < start; i++) cells.push(null);
+    for (var day = 1; day <= days; day++) cells.push(day);
+    while (cells.length % 7) cells.push(null);
+
+    var html = '<div style="min-width:252px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px">' +
+        '<b style="font-size:14px;color:#144266">' + MON[m].charAt(0).toUpperCase() + MON[m].slice(1) + " " + y + "</b>" +
+        '<span style="font-size:19px;font-weight:300;color:#144266">' + pad(d.getHours()) + ":" + pad(d.getMinutes()) + "</span>" +
+      "</div>" +
+      '<table style="border-collapse:collapse;font-size:11.5px;text-align:center;width:100%"><tr>';
+    ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].forEach(function (w) {
+      html += '<th style="padding:2px;color:#6c7f90;font-weight:600">' + w + "</th>";
+    });
+    html += "</tr>";
+    for (var r = 0; r < cells.length; r += 7) {
+      html += "<tr>";
+      for (var c = 0; c < 7; c++) {
+        var n = cells[r + c];
+        if (!n) { html += "<td></td>"; continue; }
+        var today = n === d.getDate();
+        html += '<td style="padding:3px 0;' +
+          (today ? "color:#fff;background:#2f7fd1;border-radius:3px;font-weight:700" : "color:#20384d") +
+          '">' + n + "</td>";
+      }
+      html += "</tr>";
+    }
+    return html + "</table></div>";
+  }
+
+  $("#clock").addEventListener("click", function (e) {
+    e.stopPropagation();
+    dialog({
+      title: "Дата и время",
+      icon: "clock",
+      html: calendarHtml(new Date()),
+      buttons: [{ label: "Закрыть", primary: true }]
+    });
+  });
+
   /* =======================================================================
      shutdown / boot
      ======================================================================= */
@@ -840,6 +893,7 @@
   function buildExplorer(body, win, arg) {
     var path = arg.path || "computer";
     var history = [];
+    var fwd = [];
 
     body.innerHTML =
       '<div class="ex-toolbar">' +
@@ -875,7 +929,7 @@
 
     function nav(p, addHistory) {
       if (!FS[p]) return;
-      if (addHistory !== false && p !== path) history.push(path);
+      if (addHistory !== false && p !== path) { history.push(path); fwd.length = 0; }
       path = p;
       render();
     }
@@ -919,13 +973,18 @@
       $$("[data-go]", body).forEach(function (b) {
         b.classList.toggle("on", b.getAttribute("data-go") === path);
       });
+      var back = $('[data-nav="back"]', body);
+      var forward = $('[data-nav="fwd"]', body);
+      if (back) back.classList.toggle("dim", history.length === 0);
+      if (forward) forward.classList.toggle("dim", fwd.length === 0);
       win.el.querySelector(".tb-title").textContent = node.title + " — Проводник";
     }
 
     $$("[data-nav]", body).forEach(function (b) {
       b.addEventListener("click", function () {
         var a = b.getAttribute("data-nav");
-        if (a === "back" && history.length) { var p = history.pop(); path = p; render(); }
+        if (a === "back" && history.length) { fwd.push(path); path = history.pop(); render(); }
+        else if (a === "fwd" && fwd.length) { history.push(path); path = fwd.pop(); render(); }
         else if (a === "up") {
           var up = path === "computer" ? "computer" : path.indexOf("c/") === 0 ? "c" : "computer";
           nav(up);
