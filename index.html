@@ -97,16 +97,138 @@ nav a:hover{color:#9fe3ff}
 }
 .tile{background:linear-gradient(180deg,#122033,#0c1522);border-color:#26405e}
 @media (prefers-reduced-motion:reduce){.aero-launch::after,.hero::before{animation:none}}
+/* ---------- server status ---------- */
+.srv-wrap{position:relative;display:flex;align-items:center;margin-left:14px}
+.srv-badge{
+  display:inline-flex;align-items:center;gap:9px;padding:7px 13px;border-radius:999px;
+  font:inherit;font-size:12.5px;color:#dff2ff;cursor:pointer;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(17,36,57,.96),rgba(7,17,30,.96));
+  border:1px solid rgba(90,170,230,.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 6px 18px rgba(0,20,40,.35);
+  transition:border-color .16s,box-shadow .16s;
+}
+.srv-badge:hover{border-color:#63b9e8;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 22px rgba(0,30,60,.45)}
+.srv-badge:focus-visible{outline:2px solid #6cc9f5;outline-offset:2px}
+.srv-badge .wg{width:17px;height:17px;flex:0 0 auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.srv-badge .srv-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:#8fa9bf;box-shadow:0 0 0 3px rgba(140,170,190,.14)}
+.srv-badge b{font-weight:700}
+.srv-wrap[data-state="ok"] .srv-dot{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.17),0 0 9px rgba(34,197,94,.55)}
+.srv-wrap[data-state="mid"] .srv-dot{background:#eab308;box-shadow:0 0 0 3px rgba(234,179,8,.17),0 0 9px rgba(234,179,8,.5)}
+.srv-wrap[data-state="lag"] .srv-dot{background:#fb923c;box-shadow:0 0 0 3px rgba(251,146,60,.17),0 0 9px rgba(251,146,60,.5)}
+.srv-wrap[data-state="noise"] .srv-dot{background:#c084fc;box-shadow:0 0 0 3px rgba(192,132,252,.17),0 0 9px rgba(192,132,252,.5)}
+.srv-wrap[data-state="off"] .srv-dot{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.17),0 0 9px rgba(239,68,68,.5)}
+.srv-wrap[data-state="ok"] .srv-badge{color:#d9ffe9}
+.srv-wrap[data-state="mid"] .srv-badge{color:#fff6cf}
+.srv-wrap[data-state="lag"] .srv-badge{color:#ffe7d1}
+.srv-wrap[data-state="noise"] .srv-badge{color:#f3e2ff}
+.srv-wrap[data-state="off"] .srv-badge{color:#ffd8d8}
+.srv-panel{
+  position:absolute;right:0;top:calc(100% + 10px);width:348px;z-index:60;
+  padding:14px;border-radius:14px;color:#dcecfa;
+  background:linear-gradient(180deg,rgba(19,40,62,.98),rgba(8,19,32,.99));
+  border:1px solid #2d5375;
+  box-shadow:0 22px 50px rgba(0,10,25,.6),inset 0 1px 0 rgba(255,255,255,.12);
+  opacity:0;visibility:hidden;transform:translateY(-7px);
+  transition:opacity .15s,transform .15s,visibility .15s;
+}
+.srv-wrap.open .srv-panel{opacity:1;visibility:visible;transform:none}
+.srv-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.srv-head b{font-size:13.5px}
+.srv-head span{font-size:10.5px;color:#7f9cb4;white-space:nowrap}
+.srv-list{display:flex;flex-direction:column;gap:2px;max-height:300px;overflow:auto}
+.srv-row{display:flex;align-items:center;gap:9px;padding:6px 7px;border-radius:7px;font-size:12px}
+.srv-row:hover{background:rgba(110,180,230,.08)}
+.srv-row .d{width:7px;height:7px;border-radius:50%;background:#8fa9bf;flex:0 0 auto}
+.srv-row.ok .d{background:#22c55e}
+.srv-row.mid .d{background:#eab308}
+.srv-row.lag .d{background:#fb923c}
+.srv-row.bad .d{background:#ef4444}
+.srv-row .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c6dbec}
+.srv-row .ms{font-size:10.5px;color:#7f9cb4;font-variant-numeric:tabular-nums}
+.srv-row.bad .ms{color:#ff9b9b}
+.srv-foot{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(80,140,190,.2)}
+.srv-foot span{flex:1;font-size:10.5px;color:#7f9cb4;line-height:1.35}
+.srv-reload{
+  padding:5px 11px;border-radius:7px;cursor:pointer;font:inherit;font-size:11px;font-weight:700;color:#032230;
+  background:linear-gradient(180deg,#eafcff,#9fe6ff 46%,#4fbdf2 54%,#b6edff);
+  border:1px solid rgba(180,235,255,.8);box-shadow:inset 0 1px 0 #fff;
+}
+.srv-reload:hover{filter:brightness(1.05)}
+.srv-reload:disabled{opacity:.55;cursor:default;filter:none}
+
+/* ---------- announcement ---------- */
+.notice{
+  display:flex;align-items:center;gap:11px;padding:10px 26px;font-size:13px;line-height:1.45;
+  color:#ffe7b5;background:linear-gradient(90deg,rgba(255,186,72,.16),rgba(255,120,80,.06));
+  border-bottom:1px solid rgba(255,190,90,.24);
+}
+.notice svg{width:17px;height:17px;flex:0 0 auto;color:#ffc861}
+.notice b{color:#ffd27a}
+.notice a{color:#ffe3a3;text-decoration:underline;text-underline-offset:2px}
+.notice .nx{
+  margin-left:auto;flex:0 0 auto;width:26px;height:26px;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;color:#ffdca0;
+  background:transparent;border:1px solid rgba(255,200,110,.28);
+}
+.notice .nx:hover{background:rgba(255,200,110,.12)}
+.notice .nx svg{width:12px;height:12px}
+
+/* ---------- status section ---------- */
+.status-card{
+  padding:18px;border-radius:16px;
+  background:linear-gradient(180deg,#122135,#0c1624);border:1px solid #294966;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 28px rgba(0,10,22,.35);
+}
+.status-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.status-pill{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
+  font-size:12.5px;font-weight:700;color:#dff2ff;background:rgba(120,180,225,.1);
+  border:1px solid rgba(120,180,225,.24);
+}
+.status-pill .d{width:8px;height:8px;border-radius:50%;background:#8fa9bf}
+.status-pill[data-state="ok"] .d{background:#22c55e}
+.status-pill[data-state="mid"] .d{background:#eab308}
+.status-pill[data-state="lag"] .d{background:#fb923c}
+.status-pill[data-state="noise"] .d{background:#c084fc}
+.status-pill[data-state="off"] .d{background:#ef4444}
+.status-time{font-size:11.5px;color:#7f9cb4}
+.status-refresh{
+  margin-left:auto;padding:6px 13px;border-radius:8px;cursor:pointer;font:inherit;font-size:12px;font-weight:700;
+  color:#dcefff;background:linear-gradient(180deg,rgba(38,70,100,.9),rgba(19,38,58,.9));
+  border:1px solid #39678c;box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+}
+.status-refresh:hover{border-color:#5da5d2}
+.status-refresh:disabled{opacity:.55;cursor:default}
+.status-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:7px}
+.status-item{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:9px;background:rgba(7,18,31,.6);border:1px solid rgba(60,105,145,.22);font-size:12.5px}
+.status-item .d{width:8px;height:8px;border-radius:50%;background:#8fa9bf;flex:0 0 auto}
+.status-item.ok .d{background:#22c55e}
+.status-item.mid .d{background:#eab308}
+.status-item.lag .d{background:#fb923c}
+.status-item.bad .d{background:#ef4444}
+.status-item .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c6dbec}
+.status-item .ms{font-size:10.5px;color:#7f9cb4;font-variant-numeric:tabular-nums}
+.status-item.bad .ms{color:#ff9b9b}
+.status-note{margin:12px 0 0;color:#7f9cb4;font-size:11.5px;line-height:1.5}
+
 @media (max-width:760px){
   body{overflow-x:hidden}
-  header{padding:10px 12px;gap:8px}
+  header{padding:10px 12px;gap:8px;flex-wrap:wrap}
   .brand{gap:9px}
   .brand img{width:38px;height:38px;border-radius:10px}
   .brand h1{font-size:16px;line-height:1.2}
   .brand .tag{display:none}
   .badge{display:none}
+  nav{gap:6px}
   nav a:not(.aero-launch){display:none}
-  .aero-launch{margin-left:0;padding:8px 12px;font-size:12px}
+  .aero-launch{margin-left:0;padding:8px;font-size:0;gap:0}
+  .aero-launch svg{width:18px;height:18px}
+  .srv-wrap{margin-left:auto}
+  .srv-badge{padding:6px 10px;font-size:11.5px;gap:7px}
+  .srv-badge .srv-label{display:none}
+  .srv-panel{position:absolute;left:auto;right:0;top:calc(100% + 8px);width:min(370px,calc(100vw - 16px));max-height:70vh;overflow:auto}
+  .notice{padding:9px 13px;font-size:12px;align-items:flex-start}
+  .notice .nx{margin-top:-2px}
   .hero{padding:44px 18px}
   .hero img{width:84px;height:84px;border-radius:20px}
   .hero h2{font-size:30px;letter-spacing:-.5px;margin-top:16px}
@@ -114,26 +236,55 @@ nav a:hover{color:#9fe3ff}
   .btn{padding:11px 18px;margin:4px}
   .section{padding:28px 14px}
   .grid{grid-template-columns:1fr}
+  .status-grid{grid-template-columns:1fr}
 }
 </style></head><body>
 <header><div class="brand"><img src="logo.png" alt="MursikT7"><div><h1>MursikT7 Corporation</h1><div class="tag">Официальный сайт · экосистема проектов</div></div></div>
-<nav><a href="#projects">Проекты</a><a href="#docs">Документация</a><a href="#catalog">Каталог</a><a class="aero-launch" href="windows/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 6.3 11 5.1v6H3.4zM12 4.9 20.6 3.5v7.6H12zM3.4 12.2H11v6L3.4 17zM12 12.2h8.6v7.4L12 18.2z" fill="currentColor"/></svg>Запустить Windows</a></nav>
-<div class="badge">● Все системы активны</div></header>
+<nav><a href="#projects">Проекты</a><a href="#docs">Документация</a><a href="#catalog">Каталог</a><a href="os/">Скачать ОС</a><a class="aero-launch" href="windows/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 6.3 11 5.1v6H3.4zM12 4.9 20.6 3.5v7.6H12zM3.4 12.2H11v6L3.4 17zM12 12.2h8.6v7.4L12 18.2z" fill="currentColor"/></svg>Запустить Windows</a></nav>
+<div class="srv-wrap" id="srvWrap" data-state="mid">
+<button class="srv-badge" id="srvBadge" type="button" aria-expanded="false" aria-controls="srvPanel" title="Статус серверов, сервисов, API и сайтов">
+<svg class="wg" viewBox="0 0 32 32" aria-hidden="true"><path d="M3.4 7.2 14.4 5.6v9.9H3.4z" fill="#f25022"/><path d="M16.4 5.4 29 3.5v12H16.4z" fill="#7fba00"/><path d="M3.4 17.4h11v9.9L3.4 25.4z" fill="#00a4ef"/><path d="M16.4 17.4H29v12l-12.6-1.9z" fill="#ffb900"/></svg>
+<span class="srv-label">Статус серверов:</span> <b id="srvText">Проверка…</b><span class="srv-dot" aria-hidden="true"></span>
+</button>
+<div class="srv-panel" id="srvPanel" role="dialog" aria-label="Статус серверов">
+<div class="srv-head"><b>Серверы, сервисы и API</b><span id="srvTime">—</span></div>
+<div class="srv-list" id="srvList"></div>
+<div class="srv-foot"><span id="srvSummary">Проверяю доступность…</span><button class="srv-reload" id="srvReload" type="button">Проверить</button></div>
+</div>
+</div></header>
+<div class="notice" id="notice">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.6 20h18.8z"/><path d="M12 9v5"/><path d="M12 17.2v.1"/></svg>
+<span><b>Объявление.</b> Владелец болеет — передать разработку некому. Сайт и сервисы работают, но новые функции выходят медленнее. <a href="#status">Статус серверов</a></span>
+<button class="nx" id="noticeClose" type="button" aria-label="Скрыть объявление"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
 <div class="hero"><img src="logo.png" alt="MursikT7">
 <div class="sub">Official Corporation</div><h2>MursikT7 Corporation</h2>
-<p>Единая экосистема: музыка, генерация проектов, погода, файлообменник, телефонная станция и собственная нейросеть. Всё под контролем корпорации.</p>
+<p>Единая экосистема: музыка, генерация проектов, погода, файлообменник, каталог операционных систем и собственная нейросеть. Всё под контролем корпорации.</p>
 <a class="btn" href="https://tprimeluc.github.io/murzila-site/player">Музыка</a>
 <a class="btn ghost" href="https://tprimeluc.github.io/murzila-site/gen/">Генератор</a>
 <a class="btn ghost" href="https://tprimeluc.github.io/murzila-fs/">Файлы</a>
+<a class="btn ghost" href="os/">Скачать ОС</a>
 <a class="btn ghost" href="windows/">Windows 7</a></div>
 <div class="section" id="projects"><h3>Наши проекты</h3><div class="grid">
 <div class="card"><b>Murzila Music</b><p>Плеер и библиотека треков.</p></div>
 <div class="card"><b>MursikT7 Gen</b><p>Генерация имён и проектов.</p></div>
 <div class="card"><b>Murzila Pogoda</b><p>Погода по городам.</p></div>
 <div class="card"><b>Murzila FS</b><p>Файлы с VirusTotal.</p></div>
-<div class="card"><b>SoundTwsWin</b><p>Один звук на 2–6 устройств. <a href="https://tprimeluc.github.io/SoundTwsWin/download/" style="color:#7db6e8">Скачать</a></p></div>
+<div class="card"><b>SoundTwsWin</b><p>Один звук на 2–6 устройств, интерфейс Windows 95/98. <a href="https://tprimeluc.github.io/SoundTwsWin/download/" style="color:#7db6e8">Скачать</a></p></div>
 <div class="card"><b>Windows 7</b><p>Симулятор рабочего стола в браузере. <a href="windows/" style="color:#7db6e8">Запустить</a></p></div>
+<div class="card"><b>Скачать ОС</b><p>Windows 95–11 и Linux в одном каталоге. <a href="os/" style="color:#7db6e8">Открыть</a></p></div>
+<div class="card"><b>Murzila Music API</b><p>Токены и доступ к библиотеке. <a href="murzila-music/api/token/" style="color:#7db6e8">API-токен</a></p></div>
 <div class="card"><b>MurzAI</b><p>Собственная нейросеть на железе.</p></div>
+</div></div>
+<div class="section" id="status"><h3>Статус серверов</h3>
+<div class="status-card">
+<div class="status-top">
+<span class="status-pill" id="statusPill" data-state="mid"><span class="d" aria-hidden="true"></span><span id="statusPillText">Проверка…</span></span>
+<span class="status-time" id="statusTime">—</span>
+<button class="status-refresh" id="statusRefresh" type="button">Проверить</button>
+</div>
+<div class="status-grid" id="statusGrid"></div>
+<p class="status-note">Проверяются сайты, плеер, генератор, файлы, страницы загрузки, симулятор, API Murzila Music и API-токен. Обновление каждые 60 секунд. Если сервис на Render «просыпается», первый ответ может быть медленным.</p>
 </div></div>
 <div class="section" id="docs"><h3>Документация экосистемы</h3><details open>
 <details><summary>1. Murzila Music — официальный документ 1</summary><p style="color:#8e9db4">Музыкальная экосистема корпорации. Версия 1, обновление 2026. Экосистема MursikT7 развивается и расширяется.</p></details>
@@ -17446,4 +17597,232 @@ nav a:hover{color:#9fe3ff}
 <div class="tile"><b style="color:#22c55e">MursikT7 · 15708</b><br>ID: MT7-0015708<br>Статус: активен</div>
 <div class="tile"><b style="color:#22c55e">MursikT7 · 15709</b><br>ID: MT7-0015709<br>Статус: активен</div>
 <div class="tile"><b style="color:#22c55e">MursikT7 · 15710</b><br>ID: MT7-0015710<br>Статус: активен</div>
-<div class="tile"><b style="color:#22c55e">MursikT7 · 15711</b><br>ID: MT7-0015711<br>Статус: активен</div></div></div><div class="foot">MursikT7 Corporation · 2026 · поддержка: kotostmursikban</div></body></html>
+<div class="tile"><b style="color:#22c55e">MursikT7 · 15711</b><br>ID: MT7-0015711<br>Статус: активен</div></div></div><div class="foot">MursikT7 Corporation · 2026 · поддержка: kotostmursikban</div><script>
+(function(){
+  "use strict";
+
+  /* ---------- announcement ---------- */
+  var notice = document.getElementById("notice");
+  var noticeClose = document.getElementById("noticeClose");
+  try {
+    if (localStorage.getItem("murzila_notice_closed_v1") === "1" && notice) notice.style.display = "none";
+  } catch (e) {}
+  if (noticeClose) noticeClose.addEventListener("click", function(){
+    if (notice) notice.style.display = "none";
+    try { localStorage.setItem("murzila_notice_closed_v1", "1"); } catch (e) {}
+  });
+
+  /* ---------- server status ---------- */
+  var wrap = document.getElementById("srvWrap");
+  var badge = document.getElementById("srvBadge");
+  var panel = document.getElementById("srvPanel");
+  var srvText = document.getElementById("srvText");
+  var srvTime = document.getElementById("srvTime");
+  var srvList = document.getElementById("srvList");
+  var srvSummary = document.getElementById("srvSummary");
+  var srvReload = document.getElementById("srvReload");
+  var pill = document.getElementById("statusPill");
+  var pillText = document.getElementById("statusPillText");
+  var statusTime = document.getElementById("statusTime");
+  var statusGrid = document.getElementById("statusGrid");
+  var statusRefresh = document.getElementById("statusRefresh");
+
+  var LABEL = {
+    ok: "Отличный",
+    mid: "Средний",
+    lag: "Ниже с лагами",
+    noise: "Помехи",
+    off: "Отключено"
+  };
+
+  var services = [
+    { id: "site", name: "Главный сайт", path: "/" },
+    { id: "player", name: "Плеер Murzila Music", path: "/murzila-site/player/" },
+    { id: "accounts", name: "Murzila Accounts", path: "/murzila-site/accounts/" },
+    { id: "gen", name: "Генератор", path: "/murzila-site/gen/" },
+    { id: "fs", name: "Murzila FS", path: "/murzila-fs/" },
+    { id: "stsw", name: "SoundTwsWin", path: "/SoundTwsWin/download/" },
+    { id: "sim", name: "Симулятор Windows", path: "/windows/" },
+    { id: "os", name: "Каталог ОС", path: "/os/" },
+    { id: "token", name: "API-токен", path: "/murzila-music/api/token/" },
+    { id: "api", name: "API Murzila Music", url: "https://murzila-music.onrender.com/api/health", json: true }
+  ];
+
+  var results = [];
+  var busy = false;
+  var lastRun = 0;
+
+  function now(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
+
+  function check(s){
+    var started = now();
+    var ctrl = new AbortController();
+    var limit = s.json ? 14000 : 8000;
+    var timer = setTimeout(function(){ ctrl.abort(); }, limit);
+    var url = s.url || (location.origin + s.path);
+    var opts = { cache: "no-store", signal: ctrl.signal, mode: "cors" };
+    if (s.json) opts.method = "GET";
+    else opts.method = "HEAD";
+    return fetch(url, opts)
+      .then(function(res){
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        if (!s.json) return { ok: true, ms: Math.round(now() - started) };
+        return res.json().then(function(data){
+          var healthy = data && (data.status === "ok" || data.status === "healthy" || data.ok === true);
+          if (!healthy) throw new Error("status");
+          return { ok: true, ms: Math.round(now() - started) };
+        });
+      })
+      .catch(function(err){
+        return { ok: false, ms: Math.round(now() - started), error: err && err.name === "AbortError" ? "timeout" : (err && err.message) || "error" };
+      })
+      .finally(function(){ clearTimeout(timer); });
+  }
+
+  function itemState(r){
+    if (!r || !r.ok) return "bad";
+    if (r.ms > 1500) return "lag";
+    if (r.ms > 900) return "mid";
+    return "ok";
+  }
+
+  function verdict(){
+    if (!navigator.onLine) return "off";
+    var ok = results.filter(function(r){ return r.ok; });
+    if (!ok.length) return "off";
+    var failed = results.length - ok.length;
+    if (failed > 0) return "noise";
+    var avg = ok.reduce(function(a, r){ return a + r.ms; }, 0) / ok.length;
+    var slow = ok.filter(function(r){ return r.ms > 1500; }).length;
+    if (slow > 0 || avg > 1500) return "lag";
+    if (avg > 650) return "mid";
+    return "ok";
+  }
+
+  function fmtTime(ts){
+    try {
+      return new Date(ts).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    } catch (e) { return ""; }
+  }
+
+  function row(name, r){
+    var st = itemState(r);
+    var ms = !r || !r.ok ? (r && r.error === "timeout" ? "таймаут" : "нет ответа") : r.ms + " мс";
+    return '<div class="srv-row ' + st + '"><span class="d"></span><span class="n">' + name + '</span><span class="ms">' + ms + "</span></div>";
+  }
+
+  function card(name, r){
+    var st = itemState(r);
+    var ms = !r || !r.ok ? (r && r.error === "timeout" ? "таймаут" : "нет ответа") : r.ms + " мс";
+    return '<div class="status-item ' + st + '"><span class="d"></span><span class="n">' + name + '</span><span class="ms">' + ms + "</span></div>";
+  }
+
+  function render(){
+    var state = verdict();
+    var okCount = results.filter(function(r){ return r.ok; }).length;
+    var avg = okCount ? Math.round(results.filter(function(r){ return r.ok; }).reduce(function(a, r){ return a + r.ms; }, 0) / okCount) : 0;
+    if (wrap) wrap.setAttribute("data-state", state);
+    if (srvText) srvText.textContent = LABEL[state];
+    if (pill) pill.setAttribute("data-state", state);
+    if (pillText) pillText.textContent = "Статус серверов: " + LABEL[state];
+    var stamp = lastRun ? fmtTime(lastRun) : "";
+    if (srvTime) srvTime.textContent = stamp ? "обновлено " + stamp : "—";
+    if (statusTime) statusTime.textContent = stamp ? "обновлено " + stamp : "—";
+    if (srvSummary) {
+      srvSummary.textContent = navigator.onLine
+        ? okCount + " из " + results.length + " сервисов отвечают" + (okCount ? " · средний отклик " + avg + " мс" : "")
+        : "Нет подключения к интернету";
+    }
+    var html = "";
+    for (var i = 0; i < services.length; i++) html += row(services[i].name, results[i]);
+    if (srvList) srvList.innerHTML = html;
+    html = "";
+    for (var j = 0; j < services.length; j++) html += card(services[j].name, results[j]);
+    if (statusGrid) statusGrid.innerHTML = html;
+  }
+
+  function save(){
+    try {
+      sessionStorage.setItem("murzila_status_v1", JSON.stringify({ ts: lastRun, results: results }));
+    } catch (e) {}
+  }
+
+  function restore(){
+    try {
+      var raw = sessionStorage.getItem("murzila_status_v1");
+      if (!raw) return false;
+      var data = JSON.parse(raw);
+      if (!data || !data.results || data.results.length !== services.length) return false;
+      if (Date.now() - data.ts > 70000) return false;
+      results = data.results;
+      lastRun = data.ts;
+      render();
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function refresh(force){
+    if (busy) return;
+    busy = true;
+    if (srvReload) srvReload.disabled = true;
+    if (statusRefresh) statusRefresh.disabled = true;
+    if (force) {
+      if (srvText) srvText.textContent = "Проверка…";
+      if (pillText) pillText.textContent = "Статус серверов: Проверка…";
+    }
+    Promise.all(services.map(check)).then(function(list){
+      results = list;
+      lastRun = Date.now();
+      save();
+      render();
+    }).catch(function(){
+      results = services.map(function(){ return { ok: false, ms: 0, error: "error" }; });
+      lastRun = Date.now();
+      render();
+    }).finally(function(){
+      busy = false;
+      if (srvReload) srvReload.disabled = false;
+      if (statusRefresh) statusRefresh.disabled = false;
+    });
+  }
+
+  function closePanel(){
+    if (!wrap) return;
+    wrap.classList.remove("open");
+    if (badge) badge.setAttribute("aria-expanded", "false");
+  }
+
+  if (badge) badge.addEventListener("click", function(e){
+    e.stopPropagation();
+    var open = wrap.classList.toggle("open");
+    badge.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("click", function(e){
+    if (wrap && !wrap.contains(e.target)) closePanel();
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closePanel(); });
+  if (panel) panel.addEventListener("click", function(e){ e.stopPropagation(); });
+  if (srvReload) srvReload.addEventListener("click", function(){ refresh(true); });
+  if (statusRefresh) statusRefresh.addEventListener("click", function(){ refresh(true); });
+
+  window.addEventListener("offline", function(){
+    results = services.map(function(){ return { ok: false, ms: 0, error: "offline" }; });
+    lastRun = Date.now();
+    render();
+  });
+  window.addEventListener("online", function(){ refresh(true); });
+
+  var cached = restore();
+  if (!cached) refresh(false);
+
+  setInterval(function(){
+    if (document.hidden) return;
+    if (Date.now() - lastRun > 60000) refresh(false);
+  }, 60000);
+
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden && Date.now() - lastRun > 60000) refresh(false);
+  });
+})();
+</script>
+</body></html>

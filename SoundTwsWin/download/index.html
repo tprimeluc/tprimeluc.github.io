@@ -678,12 +678,15 @@ a:hover{color:#08406f}
         <a class="sideitem" data-scroll="install" href="#install"><svg viewBox="0 0 24 24"><use href="#i-download"/></svg><span data-i18n="navInstall">Установка</span></a>
         <a class="sideitem" data-scroll="shots" href="#shots"><svg viewBox="0 0 24 24"><use href="#i-monitor"/></svg><span data-i18n="navShots">Скриншоты</span></a>
         <a class="sideitem" data-scroll="reqs" href="#reqs"><svg viewBox="0 0 24 24"><use href="#i-cpu"/></svg><span data-i18n="navReqs">Требования</span></a>
+        <a class="sideitem" data-scroll="compat" href="#compat"><svg viewBox="0 0 24 24"><use href="#i-retro"/></svg><span data-i18n="navCompat">Совместимость</span></a>
         <a class="sideitem" data-scroll="faq" href="#faq"><svg viewBox="0 0 24 24"><use href="#i-help"/></svg><span data-i18n="navFaq">Вопросы</span></a>
       </div>
       <div class="sidegroup">
         <h3 data-i18n="navComputer">Компьютер</h3>
         <a class="sideitem" href="https://tprimeluc.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-drive"/></svg><span data-i18n="navSite">Главный сайт</span></a>
         <a class="sideitem" href="../../windows/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-monitor"/></svg><span data-i18n="navSim">Симулятор Windows 7</span></a>
+        <a class="sideitem" href="../../os/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-drive"/></svg><span data-i18n="navOS">Скачать ОС</span></a>
+        <a class="sideitem" href="../../murzila-music/api/token/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-net"/></svg><span data-i18n="navAPI">API-токен</span></a>
         <a class="sideitem" href="https://tprimeluc.github.io/murzila-site/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-net"/></svg><span data-i18n="navCorp">Корпорация</span></a>
       </div>
       <div class="side-note" data-i18n="sideNote">Страница оформлена как окно Windows 7: заголовок Aero, проводник, панель задач. Приложение внутри — с интерфейсом Windows 95.</div>
@@ -707,6 +710,10 @@ a:hover{color:#08406f}
                 <svg viewBox="0 0 24 24"><use href="#i-shield"/></svg>
                 <span data-i18n="cta">Скачать и установить</span>
               </a>
+              <a class="cta ghost" href="../../os/">
+                <svg viewBox="0 0 24 24"><use href="#i-drive"/></svg>
+                <span data-i18n="ctaOS">Скачать ОС</span>
+              </a>
               <span class="cta-note"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span data-i18n="ctaNote">Бесплатно, без рекламы и регистрации</span></span>
             </div>
             <div class="hash">
@@ -717,6 +724,11 @@ a:hover{color:#08406f}
           </div>
         </div>
       </section>
+
+      <div class="owner">
+        <svg viewBox="0 0 24 24"><use href="#i-info"/></svg>
+        <span><b data-i18n="ownerB">Объявление.</b> <span data-i18n="ownerT">Владелец болеет — передать разработку некому. Приложение работает, но обновления выходят медленнее.</span></span>
+      </div>
 
       <section id="features">
         <h2 class="section-title"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span data-i18n="hFeatures">Возможности</span></h2>
@@ -780,6 +792,33 @@ a:hover{color:#08406f}
             <div class="req"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span data-i18n="r4">Любая звуковая карта, поддерживаемая Windows</span></div>
             <div class="req"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span data-i18n="r5">Для раздачи — два и более устройства вывода</span></div>
             <div class="req"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span data-i18n="r6">Bluetooth-выходы подключаются в параметрах Windows заранее</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="compat">
+        <h2 class="section-title"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-retro"/></svg></span><span data-i18n="hCompat">Совместимость: Windows 98 → 11</span></h2>
+        <div class="card">
+          <div class="compat">
+            <div class="compat-row good">
+              <b>Windows 10 (22H2) / Windows 11</b>
+              <span data-i18n="cFull">Полная поддержка</span>
+              <em data-i18n="cFullD">Живой захват системного звука и микрофона, 2–6 выходов, .NET 10 Desktop Runtime.</em>
+            </div>
+            <div class="compat-row part">
+              <b>Windows 8.1 / 7 SP1 / Vista</b>
+              <span data-i18n="cPart">Частично</span>
+              <em data-i18n="cPartD">WASAPI здесь уже есть, но .NET 10 официально не устанавливается. Нужна отдельная сборка — она в планах.</em>
+            </div>
+            <div class="compat-row beta">
+              <b>Windows 98 / ME / 2000 / XP</b>
+              <span data-i18n="cBeta">Бета: только стиль</span>
+              <em data-i18n="cBetaD">Интерфейс в стиле Windows 95/98 уже готов. Захват системного звука невозможен: WASAPI появился только в Vista. Legacy-движок для старых систем — в разработке.</em>
+            </div>
+          </div>
+          <div class="note" style="margin-top:14px">
+            <svg viewBox="0 0 24 24"><use href="#i-warn"/></svg>
+            <div data-i18n="compatNote">Честно: один и тот же exe не может работать на Windows 98 и на Windows 11. Для 98–XP потребуется отдельная legacy-версия с другим аудиодвижком; обещать её сроки сейчас нельзя.</div>
           </div>
         </div>
       </section>
@@ -881,6 +920,7 @@ a:hover{color:#08406f}
     <a class="sm-item" href="https://tprimeluc.github.io/murzila-site/"><svg viewBox="0 0 24 24"><use href="#i-net"/></svg><span data-i18n="navCorp">Корпорация</span></a>
     <div class="sm-sep"></div>
     <a class="sm-item" href="../../windows/"><svg viewBox="0 0 24 24"><use href="#i-monitor"/></svg><span data-i18n="navSim">Симулятор Windows 7</span></a>
+    <a class="sm-item" href="../../os/"><svg viewBox="0 0 24 24"><use href="#i-drive"/></svg><span data-i18n="smOS">Скачать ОС</span></a>
     <a class="sm-item" href="SoundTwsWin.exe" download="SoundTwsWin.exe"><svg viewBox="0 0 24 24"><use href="#i-download"/></svg><span data-i18n="smDownload">Скачать SoundTwsWin</span></a>
     <a class="sm-item" data-scroll="install" href="#install"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span data-i18n="navInstall">Установка</span></a>
     <a class="sm-item" data-scroll="faq" href="#faq"><svg viewBox="0 0 24 24"><use href="#i-help"/></svg><span data-i18n="navFaq">Вопросы</span></a>
@@ -981,6 +1021,41 @@ body::after{
 .taskbar{
   box-shadow:0 -1px 0 rgba(255,255,255,.16),0 -10px 26px rgba(0,20,40,.32),inset 0 1px 0 rgba(255,255,255,.32);
 }
+.cta.ghost{
+  background:linear-gradient(180deg,#f7fcff,#e2f0fb 46%,#cfe6f7 54%,#eef8ff);
+  border-color:#a8cbe6;box-shadow:inset 0 1px 0 #fff,0 1px 0 #c6dff1,0 6px 16px rgba(40,110,160,.13);
+}
+.cta.ghost svg{color:#2a7ab8}
+.owner{
+  display:flex;align-items:flex-start;gap:10px;margin:0 0 18px;padding:11px 13px;border-radius:5px;
+  background:linear-gradient(180deg,#fffaea,#fff2ce);border:1px solid #ecd58d;
+  color:#6a5517;font-size:12.5px;line-height:1.5;
+  box-shadow:inset 0 1px 0 #fff;
+}
+.owner svg{width:17px;height:17px;color:#b8860b;flex:0 0 auto;margin-top:1px}
+.owner b{color:#8a6400}
+.compat{display:grid;gap:9px}
+.compat-row{
+  display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 14px;border-radius:10px;
+  border:1px solid #d7e5f0;background:linear-gradient(180deg,#fff,#f7fbff);
+}
+.compat-row b{font-size:13px;color:#16456a;line-height:1.35}
+.compat-row span{
+  align-self:start;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap;
+}
+.compat-row em{grid-column:1/-1;font-style:normal;font-size:12px;line-height:1.55;color:#5d7183}
+.compat-row.good{border-color:#b8e3c8;background:linear-gradient(180deg,#f7fffa,#eefaf2)}
+.compat-row.good span{color:#1d7a45;background:#e2f6e9;border:1px solid #b8e3c8}
+.compat-row.part{border-color:#f0dcae;background:linear-gradient(180deg,#fffdf6,#fff8e8)}
+.compat-row.part span{color:#8a6400;background:#fdf0cc;border:1px solid #edd79a}
+.compat-row.beta{border-color:#c7d7ea;background:linear-gradient(180deg,#f9fcff,#eef5fd)}
+.compat-row.beta span{color:#245c8c;background:#e2eefb;border:1px solid #c3d9f0}
+
+@media (max-width:760px){
+  .compat-row{grid-template-columns:1fr}
+  .compat-row span{justify-self:start}
+  .owner{font-size:12px}
+}
 @media (prefers-reduced-motion:reduce){
   body::after,.cta::after{animation:none}
 }
@@ -1008,10 +1083,13 @@ body::after{
       navInstall: "Installation",
       navShots: "Screenshots",
       navReqs: "Requirements",
+      navCompat: "Compatibility",
       navFaq: "Questions",
       navComputer: "Computer",
       navSite: "Main site",
       navSim: "Windows 7 simulator",
+      navOS: "Download an OS",
+      navAPI: "API token",
       navCorp: "Corporation",
       sideNote: "This page is styled as a Windows 7 window: Aero title bar, Explorer, taskbar. The app itself uses a Windows 95 interface.",
       heroSub: "One audio source to several devices at once. Live capture of system sound or microphone, with its own volume and delay for every output.",
@@ -1019,7 +1097,10 @@ body::after{
       metaSize: "KB",
       metaLang: "Russian / English",
       cta: "Download and install",
+      ctaOS: "Download an OS",
       ctaNote: "Free, no ads, no sign-up",
+      ownerB: "Announcement.",
+      ownerT: "The owner is ill — there is no one to hand development to. The app keeps working, but updates are slower.",
       hFeatures: "Features",
       f1t: "Up to 6 outputs",
       f1d: "USB DAC, Bluetooth speaker, headphones, HDMI — all at the same time.",
@@ -1054,6 +1135,14 @@ body::after{
       r4: "Any sound card supported by Windows",
       r5: "Two or more playback devices for splitting",
       r6: "Bluetooth outputs must be paired in Windows first",
+      hCompat: "Compatibility: Windows 98 → 11",
+      cFull: "Full support",
+      cFullD: "Live capture of system audio and microphone, 2–6 outputs, .NET 10 Desktop Runtime.",
+      cPart: "Partial",
+      cPartD: "WASAPI already exists here, but .NET 10 is not officially installable. A separate build is planned.",
+      cBeta: "Beta: skin only",
+      cBetaD: "The Windows 95/98-style interface is ready. System audio capture is impossible: WASAPI only appeared in Vista. A legacy engine for old systems is in development.",
+      compatNote: "Straight talk: one exe cannot run on both Windows 98 and Windows 11. Windows 98–XP will need a separate legacy version with a different audio engine; no release date can be promised yet.",
       hFaq: "Questions and answers",
       q1: "Why do I hear sound only on the other devices in system mode?",
       a1: "In system mode the source device is already playing. SoundTwsWin copies it to the remaining outputs and skips the source itself, otherwise you would get a feedback loop. Silence in the system means there is nothing to capture.",
@@ -1073,6 +1162,7 @@ body::after{
       deskHint: "The window is closed. Click the icon to open the page again.",
       smUser: "User account",
       smDownload: "Download SoundTwsWin",
+      smOS: "Download an OS",
       smSearch: "Search programs and files",
       balTitle: "Download started",
       balText: "SoundTwsWin.exe — 770 KB. Check your Downloads folder.",

@@ -460,6 +460,7 @@
     { app: "cmd", name: "Командная строка" },
     { app: "control", name: "Панель управления" },
     { href: "https://tprimeluc.github.io/murzila-site/player/", icon: "music", name: "Murzila Music" },
+    { href: "https://tprimeluc.github.io/os/", icon: "flag", name: "Скачать ОС" },
     { href: "https://tprimeluc.github.io/SoundTwsWin/download/", icon: "download", name: "Скачать SoundTwsWin" }
   ];
 
@@ -551,6 +552,7 @@
     { href: "https://tprimeluc.github.io/murzila-site/player/", icon: "music", name: "Murzila Music" },
     { href: "https://tprimeluc.github.io/murzila-site/accounts/", icon: "user", name: "Murzila Accounts" },
     { href: "https://tprimeluc.github.io/murzila-fs/", icon: "file", name: "Murzila FS" },
+    { href: "https://tprimeluc.github.io/os/", icon: "flag", name: "Скачать ОС" },
     { href: "https://tprimeluc.github.io/SoundTwsWin/download/", icon: "download", name: "Скачать SoundTwsWin" }
   ]);
 
