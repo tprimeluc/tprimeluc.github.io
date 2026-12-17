@@ -16,7 +16,7 @@ nav a{color:#9fb0c9;text-decoration:none;margin-left:20px;font-size:14px}nav a:h
 .section h3{font-size:26px;margin:0 0 16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .card{background:#0f1625;border:1px solid #24324b;border-radius:16px;padding:20px}
-.card b{display:block;color:#22c55e;font-size:17px;margin-bottom:6px}.card p{color:#8e9db4;font-size:13px;line-height:1.55}
+.card b{display:flex;align-items:center;gap:8px;color:#22c55e;font-size:17px;margin-bottom:6px}.card b .ci{width:20px;height:20px;border-radius:5px;object-fit:contain;background:#0b1620;flex:0 0 auto}.card p{color:#8e9db4;font-size:13px;line-height:1.55}
 details{border-bottom:1px solid #24324b;padding:9px 0}summary{cursor:pointer;font-weight:600}
 .tile{background:#0d1421;border:1px solid #24324b;border-radius:10px;padding:11px;font-size:12px}
 .foot{text-align:center;color:#66748b;padding:36px 20px;border-top:1px solid #1e2a40}
@@ -139,6 +139,7 @@ nav a:hover{color:#9fe3ff}
 .srv-row{display:flex;align-items:center;gap:9px;padding:6px 7px;border-radius:7px;font-size:12px}
 .srv-row:hover{background:rgba(110,180,230,.08)}
 .srv-row .d{width:7px;height:7px;border-radius:50%;background:#8fa9bf;flex:0 0 auto}
+.srv-row .ico,.status-item .ico{width:16px;height:16px;border-radius:4px;object-fit:contain;background:#0b1620;flex:0 0 auto}
 .srv-row.ok .d{background:#22c55e}
 .srv-row.mid .d{background:#eab308}
 .srv-row.lag .d{background:#fb923c}
@@ -266,15 +267,15 @@ nav a:hover{color:#9fe3ff}
 <a class="btn ghost" href="os/">Скачать ОС</a>
 <a class="btn ghost" href="windows/">Windows 7</a></div>
 <div class="section" id="projects"><h3>Наши проекты</h3><div class="grid">
-<div class="card"><b>Murzila Music</b><p>Плеер и библиотека треков.</p></div>
-<div class="card"><b>MursikT7 Gen</b><p>Генерация имён и проектов.</p></div>
-<div class="card"><b>Murzila Pogoda</b><p>Погода по городам.</p></div>
-<div class="card"><b>Murzila FS</b><p>Файлы с VirusTotal.</p></div>
-<div class="card"><b>SoundTwsWin</b><p>Один звук на 2–6 устройств, интерфейс Windows 95/98. <a href="https://tprimeluc.github.io/SoundTwsWin/download/" style="color:#7db6e8">Скачать</a></p></div>
-<div class="card"><b>Windows 7</b><p>Симулятор рабочего стола в браузере. <a href="windows/" style="color:#7db6e8">Запустить</a></p></div>
-<div class="card"><b>Скачать ОС</b><p>Windows 95–11 и Linux в одном каталоге. <a href="os/" style="color:#7db6e8">Открыть</a></p></div>
-<div class="card"><b>Murzila Music API</b><p>Токены и доступ к библиотеке. <a href="murzila-music/api/token/" style="color:#7db6e8">API-токен</a></p></div>
-<div class="card"><b>MurzAI</b><p>Собственная нейросеть на железе.</p></div>
+<div class="card"><b><img class="ci" src="logo.png" alt="">Murzila Music</b><p>Плеер и библиотека треков.</p></div>
+<div class="card"><b><img class="ci" src="logo.png" alt="">MursikT7 Gen</b><p>Генерация имён и проектов.</p></div>
+<div class="card"><b><img class="ci" src="logo.png" alt="">Murzila Pogoda</b><p>Погода по городам.</p></div>
+<div class="card"><b><img class="ci" src="logo.png" alt="">Murzila FS</b><p>Файлы с VirusTotal.</p></div>
+<div class="card"><b><img class="ci" src="logo.png" alt="">SoundTwsWin</b><p>Один звук на 2–6 устройств, интерфейс Windows 95/98. <a href="https://tprimeluc.github.io/SoundTwsWin/download/" style="color:#7db6e8">Скачать</a></p></div>
+<div class="card"><b><img class="ci" src="logo.png" alt="">Windows 7</b><p>Симулятор рабочего стола в браузере. <a href="windows/" style="color:#7db6e8">Запустить</a></p></div>
+<div class="card"><b><img class="ci" src="logo.png" alt="">Скачать ОС</b><p>Windows 95–11 и Linux в одном каталоге. <a href="os/" style="color:#7db6e8">Открыть</a></p></div>
+<div class="card"><b><img class="ci" src="logo.png" alt="">Murzila Music API</b><p>Токены и доступ к библиотеке. <a href="murzila-music/api/token/" style="color:#7db6e8">API-токен</a></p></div>
+<div class="card"><b><img class="ci" src="logo.png" alt="">MurzAI</b><p>Собственная нейросеть на железе.</p></div>
 </div></div>
 <div class="section" id="status"><h3>Статус серверов</h3>
 <div class="status-card">
@@ -17708,13 +17709,13 @@ nav a:hover{color:#9fe3ff}
   function row(name, r){
     var st = itemState(r);
     var ms = !r || !r.ok ? (r && r.error === "timeout" ? "таймаут" : "нет ответа") : r.ms + " мс";
-    return '<div class="srv-row ' + st + '"><span class="d"></span><span class="n">' + name + '</span><span class="ms">' + ms + "</span></div>";
+    return '<div class="srv-row ' + st + '"><img class="ico" src="logo.png" alt=""><span class="n">' + name + '</span><span class="d"></span><span class="ms">' + ms + "</span></div>";
   }
 
   function card(name, r){
     var st = itemState(r);
     var ms = !r || !r.ok ? (r && r.error === "timeout" ? "таймаут" : "нет ответа") : r.ms + " мс";
-    return '<div class="status-item ' + st + '"><span class="d"></span><span class="n">' + name + '</span><span class="ms">' + ms + "</span></div>";
+    return '<div class="status-item ' + st + '"><img class="ico" src="logo.png" alt=""><span class="n">' + name + '</span><span class="d"></span><span class="ms">' + ms + "</span></div>";
   }
 
   function render(){
