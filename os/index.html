@@ -174,6 +174,23 @@ a{color:#8fd6ff}
 .note ul{margin:0;padding-left:20px;color:#9db6cb;font-size:13px;line-height:1.75}
 .note li::marker{color:#6fc8f5}
 .note b{color:#d9efff}
+.help{
+  margin-top:22px;padding:22px;border-radius:16px;display:flex;gap:18px;align-items:flex-start;
+  background:linear-gradient(135deg,rgba(24,52,80,.92),rgba(10,22,38,.94));
+  border:1px solid rgba(110,180,230,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 14px 34px rgba(0,10,24,.32);
+}
+.help .hi{width:52px;height:52px;border-radius:14px;object-fit:contain;background:#0b1620;flex:0 0 auto;padding:4px}
+.help .ht{flex:1;min-width:0}
+.help h2{margin:0 0 6px;font-size:20px;color:#eaf6ff}
+.help .hb{display:block;color:#9fe3ff;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.help p{margin:0 0 14px;color:#a8bdd4;font-size:13.5px;line-height:1.65;max-width:820px}
+.hlinks{display:flex;flex-wrap:wrap;gap:10px}
+.hlink{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:11px;font-size:13px;font-weight:700;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px rgba(0,10,25,.35);transition:transform .15s,filter .15s}
+.hlink:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.hlink svg{width:17px;height:17px;flex:0 0 auto}
+.hlink.dc{background:linear-gradient(180deg,#6b76f2,#4752c4)}
+.hlink.sc{background:linear-gradient(180deg,#24bba8,#158a7c)}
+.hlink.tg{background:linear-gradient(180deg,#3bb0e4,#1e8cc2)}
 .foot{
   position:relative;z-index:2;text-align:center;color:#6f8ba4;font-size:12px;
   padding:26px 18px 38px;border-top:1px solid rgba(70,130,175,.18);
@@ -193,6 +210,9 @@ a{color:#8fd6ff}
   .choice{min-width:0;width:100%;max-width:420px}
   .grid{grid-template-columns:1fr}
   .toolbar .hint{display:none}
+  .help{flex-direction:column;gap:12px;padding:16px}
+  .help .hi{width:42px;height:42px;border-radius:11px}
+  .hlink{flex:1 1 140px;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
   body::after{animation:none}
@@ -448,6 +468,20 @@ a{color:#8fd6ff}
       <li data-i18n="note4">Перед установкой сверяйте SHA-256 с сайтом производителя. Размеры образов могут отличаться в зависимости от редакции и языка.</li>
     </ul>
   </section>
+
+  <section class="help" id="help">
+    <img class="hi" src="../logo.png" alt="">
+    <div class="ht">
+      <h2 data-i18n="helpTitle">Нужны разработчики и помощники</h2>
+      <span class="hb" data-i18n="helpB">Разработчиков и помощников очень мало</span>
+      <p data-i18n="helpP">Проектов много, а рук не хватает: владелец болеет, и передать разработку некому. Если умеешь программировать, рисовать, тестировать или просто хочешь помогать — вступай в сообщество корпорации. Мы можем попросить о помощи и будем рады каждому.</p>
+      <div class="hlinks">
+        <a class="hlink dc" href="https://top.gg/discord/servers/908972163049738240" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a2.5 2.5 0 0 1 2.5 2.5v5A2.5 2.5 0 0 1 17 18h-1.2l-1.8 2-1.4-2H7a2.5 2.5 0 0 1-2.5-2.5v-5A2.5 2.5 0 0 1 7 8z"/><path d="M9.3 13h.01M14.7 13h.01"/></svg>Discord</a>
+        <a class="hlink sc" href="https://slimchat.me/join/D5XQ-BZDSDV" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Slimchat</a>
+        <a class="hlink tg" href="https://t.me/mursikt7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Telegram</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="foot">
@@ -498,6 +532,9 @@ a{color:#8fd6ff}
       noteTitle: "Good to know",
       note1: "The Download button starts the file download immediately. Windows 10 and 11 download via Microsoft’s official Media Creation Tool, older Windows versions come from the Internet Archive, and Linux from official mirrors. This is a beta catalog.",
       note2: "We do not host images and do not provide license keys. Windows 7 and newer require your own key or license.",
+      helpTitle: "Developers and helpers wanted",
+      helpB: "There are very few developers and helpers",
+      helpP: "There are many projects but too few hands: the owner is ill and there is no one to hand development to. If you can code, draw, test or simply want to help — join the corporation’s community. We may ask for help and will welcome everyone.",
       note3: "Windows 95–Vista and Windows 7 are no longer supported by Microsoft. Install them only in a virtual machine or on an isolated computer.",
       note4: "Verify the SHA-256 with the vendor site before installing. Image sizes vary by edition and language.",
       foot: "MursikT7 Corporation · 2026 · Operating system catalog",

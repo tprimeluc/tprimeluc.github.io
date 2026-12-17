@@ -730,6 +730,19 @@ a:hover{color:#08406f}
         <span><b data-i18n="ownerB">Объявление.</b> <span data-i18n="ownerT">Владелец болеет — передать разработку некому. Приложение работает, но обновления выходят медленнее.</span></span>
       </div>
 
+      <div class="community">
+        <img class="ci" src="../../logo.png" alt="">
+        <div>
+          <b data-i18n="helpB">Разработчиков и помощников очень мало</b>
+          <p data-i18n="helpP">Проектов много, а рук не хватает: владелец болеет, и передать разработку некому. Если хочешь помогать — вступай в сообщество корпорации.</p>
+          <div class="clinks">
+            <a class="clink dc" href="https://top.gg/discord/servers/908972163049738240" target="_blank" rel="noopener">Discord</a>
+            <a class="clink sc" href="https://slimchat.me/join/D5XQ-BZDSDV" target="_blank" rel="noopener">Slimchat</a>
+            <a class="clink tg" href="https://t.me/mursikt7" target="_blank" rel="noopener">Telegram</a>
+          </div>
+        </div>
+      </div>
+
       <section id="features">
         <h2 class="section-title"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span data-i18n="hFeatures">Возможности</span></h2>
         <div class="card">
@@ -1034,6 +1047,20 @@ body::after{
 }
 .owner svg{width:17px;height:17px;color:#b8860b;flex:0 0 auto;margin-top:1px}
 .owner b{color:#8a6400}
+.community{
+  display:flex;gap:13px;align-items:flex-start;margin:0 0 18px;padding:13px 15px;border-radius:8px;
+  background:linear-gradient(180deg,#f4fbff,#e3f2fd 48%,#d5eaf8 52%,#eef8ff);border:1px solid #a8cbe6;
+  box-shadow:inset 0 1px 0 #fff,0 4px 14px rgba(40,110,160,.12);font-size:12.5px;line-height:1.55;color:#23455f;
+}
+.community .ci{width:40px;height:40px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid #bcd9ee;flex:0 0 auto;padding:3px}
+.community b{display:block;color:#16456a;font-size:13.5px;margin-bottom:2px}
+.community p{margin:0 0 9px;color:#3c5d78}
+.clinks{display:flex;flex-wrap:wrap;gap:8px}
+.clink{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:7px;font-size:12px;font-weight:700;color:#fff;text-decoration:none;border:1px solid rgba(0,0,0,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.clink.dc{background:linear-gradient(180deg,#6b76f2,#4752c4)}
+.clink.sc{background:linear-gradient(180deg,#24bba8,#158a7c)}
+.clink.tg{background:linear-gradient(180deg,#3bb0e4,#1e8cc2)}
+.clink:hover{filter:brightness(1.08)}
 .compat{display:grid;gap:9px}
 .compat-row{
   display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 14px;border-radius:10px;
@@ -1101,6 +1128,8 @@ body::after{
       ctaNote: "Free, no ads, no sign-up",
       ownerB: "Announcement.",
       ownerT: "The owner is ill — there is no one to hand development to. The app keeps working, but updates are slower.",
+      helpB: "There are very few developers and helpers",
+      helpP: "There are many projects but too few hands: the owner is ill and there is no one to hand development to. If you want to help — join the corporation’s community.",
       hFeatures: "Features",
       f1t: "Up to 6 outputs",
       f1d: "USB DAC, Bluetooth speaker, headphones, HDMI — all at the same time.",

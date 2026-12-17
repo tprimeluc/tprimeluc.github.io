@@ -212,6 +212,20 @@ nav a:hover{color:#9fe3ff}
 .status-item.bad .ms{color:#ff9b9b}
 .status-note{margin:12px 0 0;color:#7f9cb4;font-size:11.5px;line-height:1.5}
 
+/* ---------- community / help ---------- */
+.help-card{display:flex;gap:18px;align-items:flex-start;padding:22px;border-radius:18px;background:linear-gradient(135deg,rgba(24,52,80,.95),rgba(10,22,38,.96));border:1px solid rgba(110,180,230,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 14px 34px rgba(0,10,24,.38)}
+.help-card .hi{width:52px;height:52px;border-radius:14px;object-fit:contain;background:#0b1620;flex:0 0 auto;padding:4px}
+.help-card .ht{flex:1;min-width:0}
+.help-card .ht b{display:block;color:#9fe3ff;font-size:18px;margin-bottom:7px}
+.help-card .ht p{margin:0 0 14px;color:#a8bdd4;font-size:13.5px;line-height:1.65;max-width:820px}
+.hlinks{display:flex;flex-wrap:wrap;gap:10px}
+.hlink{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:11px;font-size:13px;font-weight:700;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px rgba(0,10,25,.35);transition:transform .15s,filter .15s}
+.hlink:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.hlink svg{width:17px;height:17px;flex:0 0 auto}
+.hlink.dc{background:linear-gradient(180deg,#6b76f2,#4752c4)}
+.hlink.sc{background:linear-gradient(180deg,#24bba8,#158a7c)}
+.hlink.tg{background:linear-gradient(180deg,#3bb0e4,#1e8cc2)}
+
 @media (max-width:760px){
   body{overflow-x:hidden}
   header{padding:10px 12px;gap:8px;flex-wrap:wrap}
@@ -238,10 +252,13 @@ nav a:hover{color:#9fe3ff}
   .section{padding:28px 14px}
   .grid{grid-template-columns:1fr}
   .status-grid{grid-template-columns:1fr}
+  .help-card{flex-direction:column;gap:12px;padding:16px}
+  .help-card .hi{width:42px;height:42px;border-radius:11px}
+  .hlink{flex:1 1 140px;justify-content:center}
 }
 </style></head><body>
 <header><div class="brand"><img src="logo.png" alt="MursikT7"><div><h1>MursikT7 Corporation</h1><div class="tag">Официальный сайт · экосистема проектов</div></div></div>
-<nav><a href="#projects">Проекты</a><a href="#docs">Документация</a><a href="#catalog">Каталог</a><a href="os/">Скачать ОС</a><a class="aero-launch" href="windows/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 6.3 11 5.1v6H3.4zM12 4.9 20.6 3.5v7.6H12zM3.4 12.2H11v6L3.4 17zM12 12.2h8.6v7.4L12 18.2z" fill="currentColor"/></svg>Запустить Windows</a></nav>
+<nav><a href="#projects">Проекты</a><a href="#help">Помощь</a><a href="#docs">Документация</a><a href="#catalog">Каталог</a><a href="os/">Скачать ОС</a><a class="aero-launch" href="windows/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 6.3 11 5.1v6H3.4zM12 4.9 20.6 3.5v7.6H12zM3.4 12.2H11v6L3.4 17zM12 12.2h8.6v7.4L12 18.2z" fill="currentColor"/></svg>Запустить Windows</a></nav>
 <div class="srv-wrap" id="srvWrap" data-state="mid">
 <button class="srv-badge" id="srvBadge" type="button" aria-expanded="false" aria-controls="srvPanel" title="Статус серверов, сервисов, API и сайтов">
 <svg class="wg" viewBox="0 0 32 32" aria-hidden="true"><path d="M3.4 7.2 14.4 5.6v9.9H3.4z" fill="#f25022"/><path d="M16.4 5.4 29 3.5v12H16.4z" fill="#7fba00"/><path d="M3.4 17.4h11v9.9L3.4 25.4z" fill="#00a4ef"/><path d="M16.4 17.4H29v12l-12.6-1.9z" fill="#ffb900"/></svg>
@@ -255,7 +272,7 @@ nav a:hover{color:#9fe3ff}
 </div></header>
 <div class="notice" id="notice">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.6 20h18.8z"/><path d="M12 9v5"/><path d="M12 17.2v.1"/></svg>
-<span><b>Объявление.</b> Владелец болеет — передать разработку некому. Сайт и сервисы работают, но новые функции выходят медленнее. <a href="#status">Статус серверов</a></span>
+<span><b>Объявление.</b> Владелец болеет — передать разработку некому. Сайт и сервисы работают, но новые функции выходят медленнее. <a href="#help">Нужны помощники — вступить в команду</a> · <a href="#status">Статус серверов</a></span>
 <button class="nx" id="noticeClose" type="button" aria-label="Скрыть объявление"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
 </div>
 <div class="hero"><img src="logo.png" alt="MursikT7">
@@ -276,6 +293,19 @@ nav a:hover{color:#9fe3ff}
 <div class="card"><b><img class="ci" src="logo.png" alt="">Скачать ОС</b><p>Windows 95–11 и Linux в одном каталоге. <a href="os/" style="color:#7db6e8">Открыть</a></p></div>
 <div class="card"><b><img class="ci" src="logo.png" alt="">Murzila Music API</b><p>Токены и доступ к библиотеке. <a href="murzila-music/api/token/" style="color:#7db6e8">API-токен</a></p></div>
 <div class="card"><b><img class="ci" src="logo.png" alt="">MurzAI</b><p>Собственная нейросеть на железе.</p></div>
+</div></div>
+<div class="section" id="help"><h3>Нужны разработчики и помощники</h3>
+<div class="help-card">
+<img class="hi" src="logo.png" alt="">
+<div class="ht">
+<b>Разработчиков и помощников очень мало</b>
+<p>Проектов много, а рук не хватает: владелец болеет, и передать разработку некому. Если умеешь программировать, рисовать, тестировать или просто хочешь помогать — вступай в сообщество корпорации. Мы можем попросить о помощи, и будем рады каждому.</p>
+<div class="hlinks">
+<a class="hlink dc" href="https://top.gg/discord/servers/908972163049738240" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a2.5 2.5 0 0 1 2.5 2.5v5A2.5 2.5 0 0 1 17 18h-1.2l-1.8 2-1.4-2H7a2.5 2.5 0 0 1-2.5-2.5v-5A2.5 2.5 0 0 1 7 8z"/><path d="M9.3 13h.01M14.7 13h.01"/></svg>Discord</a>
+<a class="hlink sc" href="https://slimchat.me/join/D5XQ-BZDSDV" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Slimchat</a>
+<a class="hlink tg" href="https://t.me/mursikt7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Telegram</a>
+</div>
+</div>
 </div></div>
 <div class="section" id="status"><h3>Статус серверов</h3>
 <div class="status-card">
