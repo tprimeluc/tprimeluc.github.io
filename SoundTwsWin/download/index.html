@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="canonical" href="https://tprimeluc.github.io/SoundTwsWin/download/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SoundTwsWin","description":"Живой звук с одного источника на 2–6 устройств одновременно, со своей громкостью и задержкой на каждый выход.","operatingSystem":"Windows 10, Windows 11","applicationCategory":"MultimediaApplication","softwareVersion":"1.1.0","fileSize":"787600","downloadUrl":"https://tprimeluc.github.io/SoundTwsWin/download/SoundTwsWin.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SoundTwsWin","description":"Живой звук с одного источника на 2–6 устройств одновременно, со своей громкостью и задержкой на каждый выход.","operatingSystem":"Windows 10, Windows 11; Windows 98/ME/2000/XP via SoundTwsWinLegacy.exe","applicationCategory":"MultimediaApplication","softwareVersion":"1.1.0","fileSize":"787600","softwareRequirements":"Windows 10/11 x64 + .NET 10 Desktop Runtime; Windows 98/ME/2000/XP: SoundTwsWinLegacy.exe (WinMM, no .NET)","downloadUrl":"https://tprimeluc.github.io/SoundTwsWin/download/SoundTwsWin.exe","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}}
 </script>
 <meta name="theme-color" content="#1a3a58">
 <meta property="og:title" content="SoundTwsWin — один звук на несколько выходов">
@@ -472,7 +472,7 @@ a:hover{color:#08406f}
 @media (max-width:860px){
   body{padding-bottom:46px;overflow-x:hidden}
   .window{
-    width:100%;height:auto;max-height:none;margin:0;border-radius:0;border:0;
+    width:100%;max-width:100vw;height:auto;max-height:none;margin:0;border-radius:0;border:0;overflow:hidden;
     box-shadow:none;min-height:calc(100vh - 40px);
   }
   .window.minimized{position:fixed;left:0;right:0;bottom:40px;transform:translate(0,0) scale(.9)}
@@ -482,8 +482,9 @@ a:hover{color:#08406f}
   .toolbar{overflow-x:auto;height:42px}
   .tool span{display:none}
   .tool{padding:0 8px}
-  .main{grid-template-columns:1fr}
-  .side{display:flex;gap:6px;overflow-x:auto;border-right:0;border-bottom:1px solid #dbe4ed;padding:8px}
+  .main{grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}
+  .content{min-width:0;max-width:100%;box-sizing:border-box}
+  .side{display:flex;gap:6px;overflow-x:auto;border-right:0;border-bottom:1px solid #dbe4ed;padding:8px;min-width:0;max-width:100%;box-sizing:border-box}
   .sidegroup{margin:0;display:flex;gap:6px}
   .sidegroup h3{display:none}
   .sideitem{white-space:nowrap;padding:5px 9px;font-size:12px}
@@ -494,8 +495,11 @@ a:hover{color:#08406f}
   .grid{grid-template-columns:1fr}
   .shots{grid-template-columns:1fr}
   .reqs{grid-template-columns:1fr}
-  .cta{width:100%;justify-content:center}
-  .cta-row{gap:8px}
+  .cta{width:100%;max-width:100%;box-sizing:border-box;justify-content:center;white-space:normal;text-align:center;height:auto;min-height:48px;padding:8px 14px}
+  .cta-row{gap:8px;min-width:0;max-width:100%}
+  .hero>div{min-width:0;max-width:100%}
+  .hash{min-width:0;max-width:100%}
+  .hash code{min-width:0;max-width:100%;box-sizing:border-box}
   .tray .lang{display:none}
   .clock{min-width:60px;font-size:10.5px}
   .tb-item{display:none}
@@ -669,6 +673,7 @@ a:hover{color:#08406f}
       <div class="sidegroup">
         <h3 data-i18n="navFav">Избранное</h3>
         <a class="sideitem on" data-scroll="top" href="#top"><svg viewBox="0 0 24 24"><use href="#i-window"/></svg><span data-i18n="navApp">SoundTwsWin</span></a>
+        <a class="sideitem" href="SoundTwsWinLegacy.exe" download="SoundTwsWinLegacy.exe"><svg viewBox="0 0 24 24"><use href="#i-retro"/></svg><span data-i18n="navLegacy">SoundTwsWin Legacy (98/XP)</span></a>
         <a class="sideitem" href="https://tprimeluc.github.io/murzila-site/player/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-music"/></svg><span>Murzila Music</span></a>
         <a class="sideitem" href="https://tprimeluc.github.io/murzila-site/accounts/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-user"/></svg><span data-i18n="navAccounts">Аккаунты</span></a>
       </div>
@@ -702,6 +707,7 @@ a:hover{color:#08406f}
             <div class="meta">
               <span><svg viewBox="0 0 24 24"><use href="#i-file"/></svg><span data-i18n="metaVersion">Версия 1.1.0</span></span>
               <span><svg viewBox="0 0 24 24"><use href="#i-monitor"/></svg>Windows 10 / 11 (x64)</span>
+              <span><svg viewBox="0 0 24 24"><use href="#i-retro"/></svg><span data-i18n="metaLegacy">Legacy: 98 / ME / 2000 / XP — 58 КБ</span></span>
               <span><svg viewBox="0 0 24 24"><use href="#i-download"/></svg>770 <span data-i18n="metaSize">КБ</span></span>
               <span><svg viewBox="0 0 24 24"><use href="#i-globe"/></svg><span data-i18n="metaLang">Русский / English</span></span>
             </div>
@@ -709,6 +715,10 @@ a:hover{color:#08406f}
               <a class="cta" id="ctaDownload" href="SoundTwsWin.exe" download="SoundTwsWin.exe">
                 <svg viewBox="0 0 24 24"><use href="#i-shield"/></svg>
                 <span data-i18n="cta">Скачать и установить</span>
+              </a>
+              <a class="cta ghost" id="ctaLegacy" href="SoundTwsWinLegacy.exe" download="SoundTwsWinLegacy.exe">
+                <svg viewBox="0 0 24 24"><use href="#i-retro"/></svg>
+                <span data-i18n="ctaLegacy">Скачать для Windows 98 / XP (58 КБ)</span>
               </a>
               <a class="cta ghost" href="../../os/">
                 <svg viewBox="0 0 24 24"><use href="#i-drive"/></svg>
@@ -720,6 +730,11 @@ a:hover{color:#08406f}
               <span>SHA-256:</span>
               <code id="sha">61b8d0b78945fa95256c7c7846258d03bcb2bc1d107beb54a455cf13874c56aa</code>
               <button class="btn-mini" id="copySha" type="button" title="Скопировать хеш"><svg viewBox="0 0 24 24" width="13" height="13" style="vertical-align:-2px"><use href="#i-copy"/></svg></button>
+            </div>
+            <div class="hash">
+              <span>SHA-256 Legacy:</span>
+              <code id="shaLegacy">efdce8f7b883adfeb4370afe4296433c90d30789ac895f5ebef0b3c3299cb2a3</code>
+              <button class="btn-mini" id="copyShaLegacy" type="button" title="Скопировать хеш"><svg viewBox="0 0 24 24" width="13" height="13" style="vertical-align:-2px"><use href="#i-copy"/></svg></button>
             </div>
           </div>
         </div>
@@ -775,6 +790,10 @@ a:hover{color:#08406f}
             </div>
           </div>
           <div class="note">
+            <svg viewBox="0 0 24 24"><use href="#i-retro"/></svg>
+            <div><b data-i18n="legacyInstallB">Windows 98 / ME / 2000 / XP — отдельная Legacy-сборка.</b> <span data-i18n="legacyInstallT">Скачайте SoundTwsWinLegacy.exe (58 КБ): один файл, установщик и .NET не нужны. Системный звук захватывается только через включённый вход «Стерео микшер» / «What U Hear» / «Wave Out Mix»; без него работает режим «Микрофон / линия».</span> <a href="SoundTwsWinLegacy.exe" download="SoundTwsWinLegacy.exe">SoundTwsWinLegacy.exe</a></div>
+          </div>
+          <div class="note">
             <svg viewBox="0 0 24 24"><use href="#i-warn"/></svg>
             <div><span data-i18n="note1">Файл не подписан сертификатом, поэтому Windows может показать синий экран SmartScreen — это нормально для бесплатной сборки.</span> <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank" rel="noopener" data-i18n="note2">Нужен .NET 10 Desktop Runtime</a><span data-i18n="note3">, если его ещё нет в системе.</span></div>
           </div>
@@ -807,6 +826,13 @@ a:hover{color:#08406f}
             <div class="req"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span data-i18n="r6">Bluetooth-выходы подключаются в параметрах Windows заранее</span></div>
           </div>
         </div>
+        <div class="card" style="margin-top:12px">
+          <div class="reqs">
+            <div class="req"><svg viewBox="0 0 24 24"><use href="#i-retro"/></svg><span data-i18n="rl1">Legacy-сборка (SoundTwsWinLegacy.exe): Windows 98 / ME / 2000 / XP и новее, x86, без .NET и установщика, 58 КБ</span></div>
+            <div class="req"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span data-i18n="rl2">Системный звук в Legacy — через вход «Стерео микшер» / «What U Hear» в микшере звуковой карты</span></div>
+            <div class="req"><svg viewBox="0 0 24 24"><use href="#i-warn"/></svg><span data-i18n="rl3">Legacy проверена автотестом на Windows 11; на реальной Windows 98 / XP не запускалась</span></div>
+          </div>
+        </div>
       </section>
 
       <section id="compat">
@@ -823,15 +849,15 @@ a:hover{color:#08406f}
               <span data-i18n="cPart">Частично</span>
               <em data-i18n="cPartD">WASAPI здесь уже есть, но .NET 10 официально не устанавливается. Нужна отдельная сборка — она в планах.</em>
             </div>
-            <div class="compat-row beta">
+            <div class="compat-row part">
               <b>Windows 98 / ME / 2000 / XP</b>
-              <span data-i18n="cBeta">Бета: только стиль</span>
-              <em data-i18n="cBetaD">Интерфейс в стиле Windows 95/98 уже готов. Захват системного звука невозможен: WASAPI появился только в Vista. Legacy-движок для старых систем — в разработке.</em>
+              <span data-i18n="cLegacy">Legacy-сборка (бета)</span>
+              <em data-i18n="cLegacyD">SoundTwsWinLegacy.exe: WinMM waveIn/waveOut, 2–6 выходов, без .NET. Системный звук — только через «Стерео микшер» / «What U Hear». Автотест пройден на Windows 11, на реальной 98/XP не проверялось.</em>
             </div>
           </div>
           <div class="note" style="margin-top:14px">
             <svg viewBox="0 0 24 24"><use href="#i-warn"/></svg>
-            <div data-i18n="compatNote">Честно: один и тот же exe не может работать на Windows 98 и на Windows 11. Для 98–XP потребуется отдельная legacy-версия с другим аудиодвижком; обещать её сроки сейчас нельзя.</div>
+            <div data-i18n="compatNote">Честно: современный exe требует Windows 10/11 x64 и .NET 10. Для 98–XP есть отдельная Legacy-сборка (SoundTwsWinLegacy.exe, 58 КБ) на WinMM: автотест пройден на Windows 11, но на реальной Windows 98/XP её ещё не запускали. Системный звук там работает только через «Стерео микшер» / «What U Hear».</div>
           </div>
         </div>
       </section>
@@ -845,7 +871,7 @@ a:hover{color:#08406f}
           </details>
           <details>
             <summary><span class="plus">+</span><span data-i18n="q2">Обязательно ли что-то устанавливать?</span></summary>
-            <div class="answer" data-i18n="a2">Нет. Это один exe-файл, его можно запускать прямо из папки «Загрузки». Нужен только .NET 10 Desktop Runtime — если его нет, Windows предложит установить.</div>
+            <div class="answer" data-i18n="a2">Для Windows 10/11 это один exe-файл, его можно запускать прямо из папки «Загрузки»; нужен только .NET 10 Desktop Runtime (если его нет, Windows предложит установить). Для Windows 98 / ME / 2000 / XP есть отдельная Legacy-сборка — один exe, работает без .NET.</div>
           </details>
           <details>
             <summary><span class="plus">+</span><span data-i18n="q3">Сколько выходов можно включить?</span></summary>
@@ -857,11 +883,15 @@ a:hover{color:#08406f}
           </details>
           <details>
             <summary><span class="plus">+</span><span data-i18n="q5">Программа не видит новое устройство</span></summary>
-            <div class="answer" data-i18n="a5">Подключите устройство в Windows, затем нажмите «Обновить» в группе «Выходы». Список берётся напрямую из WASAPI.</div>
+            <div class="answer" data-i18n="a5">Подключите устройство в Windows, затем нажмите «Обновить» в группе «Выходы». Современная версия берёт список из WASAPI, Legacy-версия — из WinMM.</div>
           </details>
           <details>
             <summary><span class="plus">+</span><span data-i18n="q6">Файл безопасен?</span></summary>
             <div class="answer"><span data-i18n="a6">Да: сборка без обфускации, без сети и телеметрии. Проверьте SHA-256 выше и сравните с хешем скачанного файла.</span> <code>Get-FileHash .\SoundTwsWin.exe -Algorithm SHA256</code></div>
+          </details>
+          <details>
+            <summary><span class="plus">+</span><span data-i18n="q7">Чем отличается SoundTwsWinLegacy.exe?</span></summary>
+            <div class="answer" data-i18n="a7">Это отдельная 32-битная сборка на WinMM (waveIn/waveOut) для Windows 98 / ME / 2000 / XP и новее: без .NET 10 и без установщика, 58 КБ. Тот же ретро-интерфейс Windows 95/98, 2–6 выходов, своя громкость и задержка. Системный звук идёт через «Стерео микшер», поэтому устройство вывода по умолчанию пропускается, чтобы не было эха.</div>
           </details>
         </div>
       </section>
@@ -935,6 +965,7 @@ a:hover{color:#08406f}
     <a class="sm-item" href="../../windows/"><svg viewBox="0 0 24 24"><use href="#i-monitor"/></svg><span data-i18n="navSim">Симулятор Windows 7</span></a>
     <a class="sm-item" href="../../os/"><svg viewBox="0 0 24 24"><use href="#i-drive"/></svg><span data-i18n="smOS">Скачать ОС</span></a>
     <a class="sm-item" href="SoundTwsWin.exe" download="SoundTwsWin.exe"><svg viewBox="0 0 24 24"><use href="#i-download"/></svg><span data-i18n="smDownload">Скачать SoundTwsWin</span></a>
+    <a class="sm-item" href="SoundTwsWinLegacy.exe" download="SoundTwsWinLegacy.exe"><svg viewBox="0 0 24 24"><use href="#i-retro"/></svg><span data-i18n="smLegacy">Скачать SoundTwsWin Legacy</span></a>
     <a class="sm-item" data-scroll="install" href="#install"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span data-i18n="navInstall">Установка</span></a>
     <a class="sm-item" data-scroll="faq" href="#faq"><svg viewBox="0 0 24 24"><use href="#i-help"/></svg><span data-i18n="navFaq">Вопросы</span></a>
   </div>
@@ -947,7 +978,7 @@ a:hover{color:#08406f}
 <div class="balloon" id="balloon">
   <svg viewBox="0 0 24 24"><use href="#i-download"/></svg>
   <b data-i18n="balTitle">Начинается загрузка</b>
-  <span data-i18n="balText">SoundTwsWin.exe — 770 КБ. Проверьте папку «Загрузки».</span>
+  <span id="balText" data-i18n="balText">SoundTwsWin.exe — 770 КБ. Проверьте папку «Загрузки».</span>
 </div>
 
 <div class="overlay" id="closeOverlay" role="presentation">
@@ -1169,20 +1200,15 @@ body::after{
       cFullD: "Live capture of system audio and microphone, 2–6 outputs, .NET 10 Desktop Runtime.",
       cPart: "Partial",
       cPartD: "WASAPI already exists here, but .NET 10 is not officially installable. A separate build is planned.",
-      cBeta: "Beta: skin only",
-      cBetaD: "The Windows 95/98-style interface is ready. System audio capture is impossible: WASAPI only appeared in Vista. A legacy engine for old systems is in development.",
-      compatNote: "Straight talk: one exe cannot run on both Windows 98 and Windows 11. Windows 98–XP will need a separate legacy version with a different audio engine; no release date can be promised yet.",
       hFaq: "Questions and answers",
       q1: "Why do I hear sound only on the other devices in system mode?",
       a1: "In system mode the source device is already playing. SoundTwsWin copies it to the remaining outputs and skips the source itself, otherwise you would get a feedback loop. Silence in the system means there is nothing to capture.",
       q2: "Do I have to install anything?",
-      a2: "No. It is a single exe file; you can run it straight from the Downloads folder. Only the .NET 10 Desktop Runtime is required — Windows will offer to install it if missing.",
       q3: "How many outputs can I enable?",
       a3: "From 2 to 6 at once. Unused slots can be disabled; each one has its own device, volume and delay.",
       q4: "Bluetooth lags behind the wired output. What should I do?",
       a4: "Add 150–300 ms of delay to the wired output in the “Delay” field, and the devices will line up. The value is saved in the settings.",
       q5: "The program does not see a new device",
-      a5: "Connect the device in Windows, then press “Refresh” in the Outputs group. The list comes directly from WASAPI.",
       q6: "Is the file safe?",
       a6: "Yes: no obfuscation, no network access, no telemetry. Compare the SHA-256 above with the hash of your downloaded file.",
       footSite: "Main site",
@@ -1199,6 +1225,23 @@ body::after{
       dlgD: "An already started download will continue. Use the desktop icon to come back.",
       dlgCancel: "Cancel",
       dlgClose: "Close",
+      navLegacy: "SoundTwsWin Legacy (98/XP)",
+      metaLegacy: "Legacy: 98 / ME / 2000 / XP — 58 KB",
+      ctaLegacy: "Download for Windows 98 / XP (58 KB)",
+      legacyInstallB: "Windows 98 / ME / 2000 / XP — a separate Legacy build.",
+      legacyInstallT: "Download SoundTwsWinLegacy.exe (58 KB): a single file, no installer and no .NET required. System sound is captured only through an enabled Stereo Mix / What U Hear / Wave Out Mix input; without it, Mic / line-in mode still works.",
+      rl1: "Legacy build (SoundTwsWinLegacy.exe): Windows 98 / ME / 2000 / XP and newer, x86, no .NET, no installer, 58 KB",
+      rl2: "System sound in Legacy requires a Stereo Mix / What U Hear input enabled in the sound card mixer",
+      rl3: "Legacy passed the self-test on Windows 11; it has not been run on real Windows 98 / XP",
+      cLegacy: "Legacy build (beta)",
+      cLegacyD: "SoundTwsWinLegacy.exe: WinMM waveIn/waveOut, 2–6 outputs, no .NET. System sound only through Stereo Mix / What U Hear. Self-test passed on Windows 11; not verified on real 98/XP.",
+      compatNote: "Straight talk: the modern exe needs Windows 10/11 x64 and .NET 10. For Windows 98–XP there is a separate Legacy build (SoundTwsWinLegacy.exe, 58 KB) on WinMM: it passed the self-test on Windows 11, but has not been run on real Windows 98/XP yet. System sound there works only via Stereo Mix / What U Hear.",
+      a2: "For Windows 10/11 it is a single exe you can run straight from the Downloads folder; only the .NET 10 Desktop Runtime is required (Windows offers to install it if missing). For Windows 98 / ME / 2000 / XP there is a separate Legacy build — one exe, no .NET at all.",
+      a5: "Connect the device in Windows, then press “Refresh” in the Outputs group. The modern build gets the list from WASAPI, the Legacy build from WinMM.",
+      q7: "How is SoundTwsWinLegacy.exe different?",
+      a7: "It is a separate 32-bit WinMM (waveIn/waveOut) build for Windows 98 / ME / 2000 / XP and newer: no .NET 10, no installer, 58 KB. The same retro Windows 95/98 interface, 2–6 outputs, per-output volume and delay. System sound is captured from Stereo Mix, so the default playback device is skipped to avoid an echo loop.",
+      smLegacy: "Download SoundTwsWin Legacy",
+      balTextLegacy: "SoundTwsWinLegacy.exe — 58 KB. Check your Downloads folder.",
       tbSub: "— download and installation"
     }
   };
@@ -1208,6 +1251,7 @@ body::after{
   nodes.forEach(function(n){ ruCache[n.getAttribute("data-i18n")] = n.textContent; });
   I18N.ru = ruCache;
   I18N.ru.tbSub = "— загрузка и установка";
+  I18N.ru.balTextLegacy = "SoundTwsWinLegacy.exe — 58 КБ. Проверьте папку «Загрузки».";
 
   var langBtn = document.getElementById("trayLang");
   var langSel = document.getElementById("langSel");
@@ -1406,8 +1450,18 @@ body::after{
     clearTimeout(balloonTimer);
     balloonTimer = setTimeout(function(){ balloon.classList.remove("show"); }, 6000);
   }
-  document.getElementById("ctaDownload").addEventListener("click", showBalloon);
+  var balTextEl = document.getElementById("balText");
+  var legacyLink = document.getElementById("ctaLegacy");
+  document.getElementById("ctaDownload").addEventListener("click", function(){
+    balTextEl.textContent = t("balText");
+    showBalloon();
+  });
+  if (legacyLink) legacyLink.addEventListener("click", function(){
+    balTextEl.textContent = t("balTextLegacy");
+    showBalloon();
+  });
   document.getElementById("tbDownload").addEventListener("click", function(){
+    balTextEl.textContent = t("balText");
     showBalloon();
     var a = document.createElement("a");
     a.href = "SoundTwsWin.exe";
@@ -1418,23 +1472,29 @@ body::after{
   });
 
   /* ---------- copy sha ---------- */
-  var copyBtn = document.getElementById("copySha");
-  copyBtn.addEventListener("click", function(){
-    var text = document.getElementById("sha").textContent.trim();
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){
-        copyBtn.style.background = "#dff2e1";
-        setTimeout(function(){ copyBtn.style.background = ""; }, 1200);
-      });
-    } else {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); } catch(e){}
-      ta.remove();
-    }
-  });
+  function bindCopy(btnId, codeId){
+    var copyBtn = document.getElementById(btnId);
+    var codeEl = document.getElementById(codeId);
+    if (!copyBtn || !codeEl) return;
+    copyBtn.addEventListener("click", function(){
+      var text = codeEl.textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          copyBtn.style.background = "#dff2e1";
+          setTimeout(function(){ copyBtn.style.background = ""; }, 1200);
+        });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch(e){}
+        ta.remove();
+      }
+    });
+  }
+  bindCopy("copySha", "sha");
+  bindCopy("copyShaLegacy", "shaLegacy");
 
   /* ---------- lightbox ---------- */
   var lb = document.getElementById("lightbox");
